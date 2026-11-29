@@ -1,6 +1,6 @@
 /* ==========================================================================
    darthmax78/contao-retro – Banner-Filter „LCD Grün“ – Hintergrundbild live in 4 LCD-Stufen
-   Klassen: bild-overlay-lcd (+ lcd-heller / lcd-dunkler)
+   Klassen: bild-overlay-lcd (+ lcd-heller / lcd-hellst / lcd-dunkler)
    SVG-Filter #lcd-gruen gibt LcdFilterListener auf jeder Seite aus (seit rg-07)
    Farben ausschließlich über die --rg-* Variablen der custom.css (rg-05).
    Geladen nach der custom.css (RetroCssListener), Herkunft: custom.css, rg-06.
@@ -9,7 +9,7 @@
 /* ===========================================
  * Banner-Filter "LCD Grün" (live statt eingebrannt)
  * Ein/aus: Klasse "bild-overlay-lcd" im Slider-Modul bzw. Element
- * Feinjustierung: zusätzlich "lcd-heller" oder "lcd-dunkler"
+ * Feinjustierung: zusätzlich "lcd-heller", "lcd-hellst" oder "lcd-dunkler"
  * SVG-Filter #lcd-gruen: LcdFilterListener des Bundles
  * Färbt NUR das Hintergrundbild, Texte bleiben unverändert
  * ======================================== */
@@ -18,7 +18,13 @@
   --overlay-filter: brightness(var(--lcd-hell)) url(#lcd-gruen);
 }
 .bild-overlay-lcd.lcd-heller  { --lcd-hell: 1.5; }  /* dunkle Vorlagen */
+.bild-overlay-lcd.lcd-hellst  { --lcd-hell: 2.2; }  /* sehr dunkle Vorlagen, z. B. Kalender-Banner (rg-37) */
 .bild-overlay-lcd.lcd-dunkler { --lcd-hell: 0.8; }  /* sehr helle Vorlagen */
+
+/* Die Helligkeit wirkt VOR dem Filter: sie verschiebt nur, wie viele Bildpunkte in
+ * die oberen der vier Stufen fallen (feste Schwellen bei 1/4, 2/4, 3/4 der Graustufe;
+ * die hellste Stufe greift ab Grauwert 0,75 / --lcd-hell). Die Farben selbst bleiben
+ * gedeckelt bei #2E6B49, Überschriften in --rg-tinte behalten also ihre ~5,5:1. */
 
 /* Centered Wrapper */
 .centered-wrapper.bild-overlay-lcd > .centered-wrapper-background {
