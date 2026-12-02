@@ -1,0 +1,73 @@
+{#
+  Aufgabenblock (rg-41): überfällig, offen, abgeschlossen – aus Chronik › Aufgaben.
+  section.ra-block(.is-ueberfaellig|.is-offen|.is-fertig) > h3.ra-titel
+    > div.ra-gruppe > h4.ra-gruppe-titel + ul.ra-liste > li.ra-zeile
+  Zeile: span.ra-punkt(.is-<status>) + span.ra-text + span.ra-marke
+  Überschriften kommen aus den Sprachlabels (RG.aufgaben.*), damit der Ton der
+  Seite nicht im Code steht. CSS: public/css/aufgaben.css
+#}
+{% extends "@Contao/content_element/_base.html.twig" %}
+
+{% macro zeile(z) %}
+  <li class="ra-zeile{% if z.status == 'verworfen' %} is-verworfen{% endif %}">
+    <span class="ra-punkt is-{{ z.status }}" aria-hidden="true"></span>
+    <span class="ra-text">{{ z.titel }}</span>
+    {%- if z.kommentar %}<span class="ra-kommentar">{{ z.kommentar }}</span>{% endif -%}
+    {%- if z.ueberfaellig %}
+      <span class="ra-marke is-frist">{{ 'RG.aufgaben.frist'|trans([], 'contao_default') }}{% if z.frist_tage > 0 %} {{ z.frist_tage }} {{ 'RG.aufgaben.tage'|trans([], 'contao_default') }}{% endif %}</span>
+    {%- endif -%}
+    {%- if z.status == 'in_arbeit' %}<span class="ra-marke is-arbeit">{{ 'RG.aufgaben.inArbeit'|trans([], 'contao_default') }}</span>{% endif -%}
+    {%- if z.status == 'wartet' %}<span class="ra-marke is-wartet">{{ 'RG.aufgaben.wartet'|trans([], 'contao_default') }}{% if z.warten_grund %}: {{ z.warten_grund }}{% endif %}</span>{% endif -%}
+    {%- if z.status == 'verworfen' %}<span class="ra-marke">{{ 'RG.aufgaben.verworfen'|trans([], 'contao_default') }}</span>{% endif -%}
+    {%- if z.bereich %}<span class="ra-bereich">{{ z.bereich }}</span>{% endif -%}
+    {%- if z.liegt_tage is not null and z.liegt_tage > 0 and not z.erledigt_am %}
+      <span class="ra-alter">{{ 'RG.aufgaben.liegtSeit'|trans([], 'contao_default') }} {{ z.liegt_tage }} {{ 'RG.aufgaben.tage'|trans([], 'contao_default') }}</span>
+    {%- endif -%}
+  </li>
+{% endmacro %}
+
+{% block content %}
+  {# import gehört in den Block: in einem Template mit extends wird der Dateikörper nicht ausgeführt #}
+  {% import _self as ra %}
+
+  {% if aufgaben_leer %}
+    <p class="ra-leer">{{ 'RG.aufgaben.leer'|trans([], 'contao_default') }}</p>
+  {% endif %}
+
+  {% if aufgaben_hat_ueberfaellig %}
+    <section class="ra-block is-ueberfaellig">
+      <h3 class="ra-titel">{{ 'RG.aufgaben.ueberfaellig'|trans([], 'contao_default') }}</h3>
+      {% for gruppe in aufgaben_ueberfaellig %}
+        <div class="ra-gruppe">
+          <h4 class="ra-gruppe-titel">{{ gruppe.titel }}</h4>
+          <ul class="ra-liste">
+            {% for z in gruppe.zeilen %}{{ ra.zeile(z) }}{% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if aufgaben_hat_offen %}
+    <section class="ra-block is-offen">
+      <h3 class="ra-titel">{{ 'RG.aufgaben.offen'|trans([], 'contao_default') }}</h3>
+      {% for gruppe in aufgaben_offen %}
+        <div class="ra-gruppe">
+          {% if gruppe.titel %}<h4 class="ra-gruppe-titel">{{ gruppe.titel }}</h4>{% endif %}
+          <ul class="ra-liste">
+            {% for z in gruppe.zeilen %}{{ ra.zeile(z) }}{% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if aufgaben_hat_abgeschlossen %}
+    <section class="ra-block is-fertig">
+      <h3 class="ra-titel">{{ 'RG.aufgaben.abgeschlossen'|trans([], 'contao_default') }}</h3>
+      <ul class="ra-liste">
+        {% for z in aufgaben_abgeschlossen %}{{ ra.zeile(z) }}{% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

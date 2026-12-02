@@ -1,0 +1,161 @@
+/* Aufgabenblock (rg-41): überfällig rot, offen grün, wartet amber,
+   abgeschlossen neutral. Signalfarben nur für das, was noch Handlung braucht.
+
+   Die Punktform trägt die Information mit (hohl = offen, gefüllt = in Arbeit,
+   Häkchen = erledigt, Kreuz = verworfen), damit der Zustand auch ohne Farbe
+   erkennbar bleibt – am Handy, im Ausdruck und bei Rot-Grün-Schwäche.
+   Kein Gelb für „in Arbeit“: das kollidierte mit Amber.
+
+   Farben kommen aus den --rg-* Variablen der custom.css. */
+
+.content-retro-aufgaben {
+    max-width: var(--rg-textbreite, 840px);
+    margin-inline: auto;
+}
+
+.ra-block {
+    border-left: 4px solid var(--rg-tinte-leise, #9DBFB2);
+    background: rgba(var(--rg-tinte-rgb, 233, 242, 239), 0.04);
+    border-radius: 0; /* einseitiger Rahmen verträgt keine runden Ecken */
+    padding: 0.9rem 1.1rem;
+    margin: 0 0 1.1rem;
+}
+
+.ra-block.is-ueberfaellig {
+    border-left-width: 6px;
+    border-left-color: var(--rg-alarm, #FF5C5C);
+    background: var(--rg-alarm-tief, #2B0B0D);
+}
+
+.ra-block.is-offen {
+    border-left-color: var(--rg-gruen, #4FE38A);
+    background: rgba(var(--rg-gruen-rgb, 79, 227, 138), 0.07);
+}
+
+.ra-block.is-fertig {
+    border-left-color: var(--rg-lcd-3, #2E6B49);
+    background: var(--rg-papier-alt, #101A17);
+}
+
+.ra-titel {
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.6rem;
+    color: var(--rg-tinte-leise, #9DBFB2);
+}
+
+.is-ueberfaellig .ra-titel { color: var(--rg-alarm, #FF5C5C); }
+.is-offen .ra-titel { color: var(--rg-gruen, #4FE38A); }
+
+.ra-gruppe + .ra-gruppe { margin-top: 0.7rem; }
+
+.ra-gruppe-titel {
+    font-family: 'VT323', monospace;
+    font-size: 1.05rem;
+    font-weight: normal;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.25rem;
+    color: var(--rg-tinte-leise, #9DBFB2);
+}
+
+.is-ueberfaellig .ra-gruppe-titel { color: var(--rg-alarm, #FF5C5C); }
+
+.ra-liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ra-zeile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.5rem;
+    padding: 0.2rem 0;
+    line-height: 1.6;
+    color: var(--rg-tinte, #E9F2EF);
+}
+
+.is-fertig .ra-zeile { color: var(--rg-tinte-leise, #9DBFB2); }
+.ra-zeile.is-verworfen .ra-text { text-decoration: line-through; }
+
+/* Punkt: Form zuerst, Farbe zweitens */
+.ra-punkt {
+    flex: 0 0 auto;
+    width: 0.62em;
+    height: 0.62em;
+    border: 2px solid currentcolor;
+    border-radius: 50%;
+    transform: translateY(-0.05em);
+}
+
+.ra-punkt.is-offen { color: var(--rg-gruen, #4FE38A); }
+.is-ueberfaellig .ra-punkt.is-offen { color: var(--rg-alarm, #FF5C5C); }
+
+.ra-punkt.is-in_arbeit {
+    color: var(--rg-gruen, #4FE38A);
+    background: currentcolor;
+}
+
+.ra-punkt.is-wartet {
+    color: var(--rg-amber, #FFB000);
+    background: currentcolor;
+}
+
+/* Häkchen und Kreuz statt Punkt: eindeutig auch ohne Farbe */
+.ra-punkt.is-erledigt,
+.ra-punkt.is-verworfen {
+    border: 0;
+    border-radius: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+}
+
+.ra-punkt.is-erledigt::before {
+    content: '\2713';
+    color: var(--rg-gruen, #4FE38A);
+}
+
+.ra-punkt.is-verworfen::before {
+    content: '\2715';
+    color: var(--rg-tinte-leise, #9DBFB2);
+}
+
+.ra-text { font-weight: 500; }
+
+.ra-kommentar,
+.ra-bereich,
+.ra-alter {
+    font-size: 0.88em;
+    color: var(--rg-tinte-leise, #9DBFB2);
+}
+
+.ra-bereich::before,
+.ra-alter::before,
+.ra-kommentar::before { content: '· '; }
+
+.ra-marke {
+    font-family: 'VT323', monospace;
+    font-size: 0.95em;
+    letter-spacing: 0.02em;
+    padding: 0 0.4em;
+    border: 1px solid currentcolor;
+    color: var(--rg-tinte-leise, #9DBFB2);
+}
+
+.ra-marke.is-frist { color: var(--rg-alarm, #FF5C5C); }
+.ra-marke.is-arbeit { color: var(--rg-gruen, #4FE38A); }
+.ra-marke.is-wartet { color: var(--rg-amber, #FFB000); }
+
+.ra-leer {
+    color: var(--rg-tinte-leise, #9DBFB2);
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .ra-block { padding: 0.75rem 0.85rem; }
+    .ra-titel { font-size: 1.25rem; }
+}

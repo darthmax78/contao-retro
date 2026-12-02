@@ -72,3 +72,21 @@ $GLOBALS['TL_LANG']['CTE']['retro_timeline'] = [
     'Timeline',
     'Zeitleiste der Seite: News mit „In der Timeline zeigen“ und Einträge aus Retro-Datenbank › Timeline, mit Jahreszahlen und Pausen.',
 ];
+
+$GLOBALS['TL_LANG']['CTE']['retro_aufgaben'] = [
+    'Aufgabenblock',
+    'Was offen ist und was seit dem letzten Bericht abgeschlossen wurde – aus Chronik › Aufgaben.',
+];
+
+// Aufgabenblock (rg-41): Blocküberschriften und Marken. Überschreibbar, damit
+// der Ton der Seite nicht im Code steht.
+$GLOBALS['TL_LANG']['RG']['aufgaben']['ueberfaellig'] = 'Überfällig';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['offen'] = 'Was noch offen ist';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['abgeschlossen'] = 'Seit dem letzten Bericht erledigt';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['inArbeit'] = 'in Arbeit';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['wartet'] = 'wartet';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['verworfen'] = 'verworfen';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['frist'] = 'Frist verstrichen seit';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['liegtSeit'] = 'liegt seit';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['tage'] = 'Tagen';
+$GLOBALS['TL_LANG']['RG']['aufgaben']['leer'] = 'Zu diesem Zeitpunkt stand nichts auf der Liste.';

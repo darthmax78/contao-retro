@@ -1,0 +1,42 @@
+/* Kurzfassung eines Berichts (rg-41): drei bis fünf Zeilen „was ist passiert“
+   am Anfang eines Neuigkeiten-Beitrags, in der Optik der C64-Infobox.
+
+   Nicht zu verwechseln mit dem Teasertext der Beitragsübersicht – dieser Block
+   steht im Beitrag selbst. Klasse am Text-Element vergeben. */
+
+.kurzfassung {
+    max-width: var(--rg-textbreite, 840px);
+    margin-inline: auto;
+    background: var(--rg-c64-blau, #352879);
+    border: 2px solid var(--rg-c64-violett, #A9A4FF);
+    border-radius: 0;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.4rem;
+    color: var(--rg-tinte, #E9F2EF);
+}
+
+.kurzfassung > :first-child { margin-top: 0; }
+.kurzfassung > :last-child { margin-bottom: 0; }
+
+.kurzfassung h2,
+.kurzfassung h3,
+.kurzfassung h4 {
+    font-family: 'VT323', monospace;
+    font-size: 1.35rem;
+    font-weight: normal;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.5rem;
+    color: var(--rg-c64-violett, #A9A4FF);
+}
+
+.kurzfassung p { line-height: 1.6; }
+
+.kurzfassung ul {
+    margin: 0.4rem 0 0;
+    padding-left: 1.1rem;
+}
+
+.kurzfassung a {
+    color: var(--rg-c64-violett, #A9A4FF);
+    text-decoration: underline;
+}

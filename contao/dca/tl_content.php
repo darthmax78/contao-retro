@@ -428,3 +428,84 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['timeline_mehr_text'] = [
     'eval' => ['maxlength' => 64, 'tl_class' => 'w50'],
     'sql' => "varchar(64) NOT NULL default ''",
 ];
+
+// Aufgabenblock (rg-41): offene, überfällige und abgeschlossene Aufgaben aus
+// Chronik › Aufgaben. Im Modus „auto“ muss nichts eingestellt werden – Stichtag
+// ist das Datum des Beitrags. Optionen der Bereiche: AufgabenElementListener.
+$GLOBALS['TL_DCA']['tl_content']['palettes']['__selector__'][] = 'aufgaben_zeitraum';
+
+$GLOBALS['TL_DCA']['tl_content']['palettes']['retro_aufgaben'] =
+    '{type_legend},type,headline;'
+    .'{aufgaben_legend},aufgaben_zeitraum,aufgaben_bloecke,aufgaben_bereiche,aufgaben_gruppieren,aufgaben_marken;'
+    .'{template_legend:hide},customTpl;'
+    .'{protected_legend:hide},protected;'
+    .'{expert_legend:hide},guests,cssID;'
+    .'{invisible_legend:hide},invisible,start,stop';
+
+$GLOBALS['TL_DCA']['tl_content']['subpalettes']['aufgaben_zeitraum_stichtag'] = 'aufgaben_stichtag,aufgaben_seit';
+$GLOBALS['TL_DCA']['tl_content']['subpalettes']['aufgaben_zeitraum_laufend'] = 'aufgaben_tage';
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_zeitraum'] = [
+    'exclude' => true,
+    'inputType' => 'select',
+    'default' => 'auto',
+    'options' => ['auto', 'stichtag', 'laufend'],
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['aufgaben_zeitraum_opt'],
+    'eval' => ['submitOnChange' => true, 'tl_class' => 'w50'],
+    'sql' => ['type' => 'string', 'length' => 16, 'default' => 'auto'],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_stichtag'] = [
+    'exclude' => true,
+    'inputType' => 'text',
+    'eval' => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+    'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_seit'] = [
+    'exclude' => true,
+    'inputType' => 'text',
+    'eval' => ['rgxp' => 'date', 'datepicker' => true, 'tl_class' => 'w50 wizard'],
+    'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_tage'] = [
+    'exclude' => true,
+    'inputType' => 'text',
+    'default' => 14,
+    'eval' => ['rgxp' => 'natural', 'maxval' => 3650, 'nospace' => true, 'tl_class' => 'w50'],
+    'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 14],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_bloecke'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'default' => ['offen', 'erledigt'],
+    'options' => ['offen', 'erledigt', 'verworfen'],
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['aufgaben_bloecke_opt'],
+    'eval' => ['multiple' => true, 'tl_class' => 'clr'],
+    'sql' => 'blob NULL',
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_bereiche'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'eval' => ['multiple' => true, 'tl_class' => 'clr'],
+    'sql' => 'blob NULL',
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_gruppieren'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'default' => true,
+    'eval' => ['tl_class' => 'w50 m12'],
+    'sql' => ['type' => 'boolean', 'default' => true],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_marken'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'default' => true,
+    'eval' => ['tl_class' => 'w50 m12'],
+    'sql' => ['type' => 'boolean', 'default' => true],
+];

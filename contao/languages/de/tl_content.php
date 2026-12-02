@@ -206,3 +206,26 @@ $GLOBALS['TL_LANG']['tl_content']['spieleliste_suche'] = [
     'Suchfeld anzeigen',
     'Feld über der Tabelle, das die Liste beim Tippen filtert (Name, Firmen, Genre, Jahr).',
 ];
+
+// Aufgabenblock (rg-41)
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_legend'] = 'Aufgabenblock';
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_zeitraum'] = ['Zeitraum', 'Im Beitrag „automatisch“ – Stichtag ist dann das Datum des Beitrags.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_stichtag'] = ['Stichtag', 'Welcher Stand gezeigt wird: was an diesem Tag offen war.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_seit'] = ['Erledigtes seit', 'Beginn des Fensters für abgeschlossene Aufgaben. Leer = keine abgeschlossenen zeigen.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_tage'] = ['Erledigtes der letzten … Tage', 'Nur im Modus „laufend“.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_bloecke'] = ['Blöcke', 'Überfällige Aufgaben stehen immer im Block „offen“ voran.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_bereiche'] = ['Bereiche', 'Keine Auswahl = alle Bereiche.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_gruppieren'] = ['Nach Bereich gruppieren', 'Gilt für den Block „offen“. Überfällige sind immer nach Priorität gruppiert.'];
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_marken'] = ['Marken zeigen', '„liegt seit X Tagen“ und die Dauer einer verstrichenen Frist.'];
+
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_zeitraum_opt'] = [
+    'auto' => 'automatisch (Datum des Beitrags)',
+    'stichtag' => 'fester Stichtag',
+    'laufend' => 'laufend (aktueller Stand)',
+];
+
+$GLOBALS['TL_LANG']['tl_content']['aufgaben_bloecke_opt'] = [
+    'offen' => 'offen (mit überfälligen)',
+    'erledigt' => 'erledigt',
+    'verworfen' => 'verworfen',
+];
