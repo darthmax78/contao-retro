@@ -1,0 +1,87 @@
+{# CSV-Import der Aufgabenliste (rg-40). Aufbau: AufgabenAustauschModul #}
+<div id="tl_buttons">
+    <a href="{{ zurueck }}" class="header_back" title="Zurück zur Aufgabenliste" accesskey="b">Zurück</a>
+</div>
+
+<div class="tl_listing_container retro-aufgaben-import">
+    <h2 class="sub_headline">Aufgaben aus CSV importieren</h2>
+
+    {% for f in fehler %}<p class="tl_error">{{ f }}</p>{% endfor %}
+    {% for h in hinweise %}<p class="tl_info">{{ h }}</p>{% endfor %}
+
+    {% if bericht %}
+        {% set meldung = bericht.neu ~ ' neu, ' ~ bericht.aktualisiert ~ ' geändert, ' ~ bericht.unveraendert ~ ' unverändert, ' ~ bericht.fehler ~ ' abgewiesen' %}
+        {% if probelauf %}
+            <p class="tl_info"><strong>Probelauf{% if dateiname %} „{{ dateiname }}“{% endif %}:</strong> nichts gespeichert. {{ meldung }}.</p>
+        {% else %}
+            <p class="tl_confirm"><strong>Import abgeschlossen{% if dateiname %} („{{ dateiname }}“){% endif %}:</strong> {{ meldung }}.</p>
+        {% endif %}
+
+        <table class="tl_listing showColumns">
+            <thead>
+                <tr><th class="tl_folder_tlist">Zeile</th><th class="tl_folder_tlist">Aufgabe</th><th class="tl_folder_tlist">Aktion</th><th class="tl_folder_tlist">Hinweise</th></tr>
+            </thead>
+            <tbody>
+                {% for z in bericht.zeilen %}
+                    <tr class="hover-row">
+                        <td class="tl_file_list">{{ z.zeile }}</td>
+                        <td class="tl_file_list">{{ z.titel }}</td>
+                        <td class="tl_file_list">
+                            {%- if z.aktion == 'fehler' -%}<span class="tl_red">abgewiesen</span>
+                            {%- elseif z.aktion == 'neu' -%}<span class="tl_green">neu</span>
+                            {%- elseif z.aktion == 'aktualisiert' -%}geändert
+                            {%- else -%}unverändert{%- endif -%}
+                        </td>
+                        <td class="tl_file_list">{{ z.hinweise|join(' · ') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if probelauf and (bericht.neu + bericht.aktualisiert) > 0 %}
+            <form method="post" data-turbo="false" class="tl_form">
+                <input type="hidden" name="FORM_SUBMIT" value="retro_aufgaben_import">
+                <input type="hidden" name="REQUEST_TOKEN" value="{{ request_token }}">
+                <input type="hidden" name="schritt" value="importieren">
+                <input type="hidden" name="inhalt" value="{{ inhalt }}">
+                <input type="hidden" name="dateiname" value="{{ dateiname }}">
+                <div class="tl_submit_container">
+                    <button type="submit" class="tl_submit">Jetzt importieren ({{ bericht.neu }} neu, {{ bericht.aktualisiert }} geändert)</button>
+                </div>
+            </form>
+        {% endif %}
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" data-turbo="false" class="tl_form">
+        <input type="hidden" name="FORM_SUBMIT" value="retro_aufgaben_import">
+        <input type="hidden" name="REQUEST_TOKEN" value="{{ request_token }}">
+        <div class="tl_tbox cf">
+            <div class="widget">
+                <h3><label for="retro-csv">CSV-Datei</label></h3>
+                <input type="file" id="retro-csv" name="csv" accept=".csv,.txt,text/csv">
+                <p class="tl_help tl_tip">Kopfzeile mit Spaltennamen, Trennzeichen ; , oder Tab. Pflicht: titel.</p>
+            </div>
+        </div>
+        <div class="tl_tbox cf">
+            <h3>Spalten</h3>
+            <p class="tl_help">
+                <strong>titel</strong>, kommentar, bereich, prioritaet (H/M/N), status
+                (offen, in_arbeit, wartet, erledigt, verworfen), warten_grund,
+                erfasst_am, erledigt_am, frist (JJJJ-MM-TT oder TT.MM.JJJJ), id.
+            </p>
+            <p class="tl_help">
+                <strong>id</strong> entscheidet: leer legt eine neue Aufgabe an, eine vorhandene ID ändert sie.
+                Eine unbekannte ID wird abgewiesen – IDs werden nie neu vergeben.
+                Fehlt „erfasst_am“ bei einer neuen Aufgabe, wird der heutige Tag gesetzt.
+            </p>
+            <p class="tl_help">
+                Zeilen, die in der Datei fehlen, bleiben unberührt: Der Import löscht nie.
+                Ein früheres „Erfasst am“ wird abgewiesen statt übernommen – Rückdatieren
+                würde vergangene Beiträge umschreiben.
+            </p>
+        </div>
+        <div class="tl_submit_container">
+            <button type="submit" class="tl_submit">Probelauf</button>
+        </div>
+    </form>
+</div>

@@ -12,3 +12,6 @@ $GLOBALS['TL_LANG']['MOD']['retro_timeline'] = ['Timeline', 'Stationen ohne eige
 // rg-34: Bereich Chronik
 $GLOBALS['TL_LANG']['MOD']['chronik'] = 'Chronik';
 $GLOBALS['TL_LANG']['MOD']['chronik_journal'] = ['Tagesprotokoll', 'Was sich an welchem Tag auf der Seite getan hat (automatisch, nachts).'];
+
+// rg-40: Aufgaben
+$GLOBALS['TL_LANG']['MOD']['retro_aufgaben'] = ['Aufgaben', 'Was offen ist und was abgeschlossen wurde – Grundlage des Aufgabenblocks in den Beiträgen.'];
