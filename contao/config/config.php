@@ -40,4 +40,10 @@ $GLOBALS['BE_MOD']['chronik'] = [
         'csv_export' => [AufgabenAustauschModul::class, 'csvExport'],
         'md_export' => [AufgabenAustauschModul::class, 'mdExport'],
     ],
+    // rg-44: dieselbe Tabelle, nur anders gefiltert (AufgabenArchivListener).
+    // Abgeschlossenes wird nicht verschoben – der Aufgabenblock im Beitrag
+    // braucht beides weiterhin in einer Tabelle.
+    'retro_aufgaben_archiv' => [
+        'tables' => ['tl_retro_aufgabe'],
+    ],
 ];

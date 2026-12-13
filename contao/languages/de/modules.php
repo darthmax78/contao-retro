@@ -14,4 +14,7 @@ $GLOBALS['TL_LANG']['MOD']['chronik'] = 'Chronik';
 $GLOBALS['TL_LANG']['MOD']['chronik_journal'] = ['Tagesprotokoll', 'Was sich an welchem Tag auf der Seite getan hat (automatisch, nachts).'];
 
 // rg-40: Aufgaben
-$GLOBALS['TL_LANG']['MOD']['retro_aufgaben'] = ['Aufgaben', 'Was offen ist und was abgeschlossen wurde – Grundlage des Aufgabenblocks in den Beiträgen.'];
+$GLOBALS['TL_LANG']['MOD']['retro_aufgaben'] = ['Aufgaben', 'Was noch läuft. Auf „erledigt“ oder „verworfen“ gesetzte Aufgaben wandern ins Archiv.'];
+
+// rg-44: zweiter Bereich auf derselben Tabelle
+$GLOBALS['TL_LANG']['MOD']['retro_aufgaben_archiv'] = ['Aufgaben-Archiv', 'Abgeschlossene Aufgaben nach Monat. Status zurücksetzen holt eine Aufgabe in die laufende Liste.'];
