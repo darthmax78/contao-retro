@@ -14,9 +14,12 @@ use Contao\DC_Table;
  * Deshalb gibt es hier bewusst KEIN Feld „published“ und keine Lösch-Operation:
  * beides würde eine Aufgabe auch aus allen alten Beiträgen entfernen.
  *
- * Priorität braucht kein ORDER BY FIELD – H, M, N sortieren alphabetisch schon
- * richtig (hoch < mittel < niedrig). Gruppiert wird nach dem vollen Bereichswert,
- * dafür ist SORT_ASC nötig; SORT_INITIAL_LETTER_ASC nimmt nur den ersten Buchstaben.
+ * Sortierung der laufenden Liste (rg-45): nach Bereich, darin nach Erfassungsdatum,
+ * das Älteste zuerst – so stehen die Liegenbleiber oben. Die Priorität sortiert nur
+ * noch innerhalb desselben Tages; sie braucht kein ORDER BY FIELD, weil H, M, N schon
+ * alphabetisch richtig stehen (hoch < mittel < niedrig). Gruppiert wird nach dem vollen
+ * Bereichswert, dafür ist SORT_ASC nötig; SORT_INITIAL_LETTER_ASC nimmt nur den ersten
+ * Buchstaben. Das Archiv sortiert abweichend (AufgabenArchivListener).
  */
 $GLOBALS['TL_DCA']['tl_retro_aufgabe'] = [
     'config' => [
@@ -37,9 +40,9 @@ $GLOBALS['TL_DCA']['tl_retro_aufgabe'] = [
     'list' => [
         'sorting' => [
             'mode' => DataContainer::MODE_SORTED,
-            'fields' => ['bereich', 'prioritaet', 'titel'],
+            'fields' => ['bereich', 'erfasst_am', 'prioritaet', 'titel'],
             'flag' => DataContainer::SORT_ASC,
-            'panelLayout' => 'filter;search,limit',
+            'panelLayout' => 'filter;sort,search,limit',
             'defaultSearchField' => 'titel',
         ],
         'label' => [
