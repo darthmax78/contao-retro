@@ -90,3 +90,9 @@ $GLOBALS['TL_LANG']['RG']['aufgaben']['frist'] = 'Frist verstrichen seit';
 $GLOBALS['TL_LANG']['RG']['aufgaben']['liegtSeit'] = 'liegt seit';
 $GLOBALS['TL_LANG']['RG']['aufgaben']['tage'] = 'Tagen';
 $GLOBALS['TL_LANG']['RG']['aufgaben']['leer'] = 'Zu diesem Zeitpunkt stand nichts auf der Liste.';
+
+// rg-46
+$GLOBALS['TL_LANG']['CTE']['retro_personen'] = [
+    'Persönlichkeiten',
+    'Kachelübersicht der Menschen hinter den Geräten und Spielen, mit Lebensdaten und Status.',
+];

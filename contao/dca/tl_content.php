@@ -509,3 +509,57 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['aufgaben_marken'] = [
     'eval' => ['tl_class' => 'w50 m12'],
     'sql' => ['type' => 'boolean', 'default' => true],
 ];
+
+// Persönlichkeiten (rg-46): Kachelübersicht aus tl_retro_person.
+// Leere Auswahl bei Rollen und Status heißt „alle“ – so bleibt ein frisch eingefügtes
+// Element sofort brauchbar, ohne dass etwas angehakt werden muss.
+$GLOBALS['TL_DCA']['tl_content']['palettes']['retro_personen'] =
+    '{type_legend},type,headline;'
+    .'{personen_legend},personen_rollen,personen_status,personen_sortierung,personen_max,personen_filter;'
+    .'{template_legend:hide},customTpl;'
+    .'{protected_legend:hide},protected;'
+    .'{expert_legend:hide},guests,cssID;'
+    .'{invisible_legend:hide},invisible,start,stop';
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['personen_rollen'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'options' => array_keys(\Darthmax\RetroBundle\Personen\Rollen::LISTE),
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['personen_rollen_opt'],
+    'eval' => ['multiple' => true, 'tl_class' => 'w50'],
+    'sql' => 'blob NULL',
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['personen_status'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'options' => array_keys(\Darthmax\RetroBundle\Personen\Lebensdaten::STATUS),
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['personen_status_opt'],
+    'eval' => ['multiple' => true, 'tl_class' => 'w50'],
+    'sql' => 'blob NULL',
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['personen_sortierung'] = [
+    'exclude' => true,
+    'inputType' => 'select',
+    'options' => ['name', 'geburt', 'sortierung'],
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['personen_sortierung_opt'],
+    'default' => 'name',
+    'eval' => ['tl_class' => 'w50 clr'],
+    'sql' => ['type' => 'string', 'length' => 16, 'default' => 'name'],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['personen_max'] = [
+    'exclude' => true,
+    'inputType' => 'text',
+    'eval' => ['rgxp' => 'natural', 'maxval' => 200, 'nospace' => true, 'tl_class' => 'w50'],
+    'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 0],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['personen_filter'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'default' => true,
+    'eval' => ['tl_class' => 'w50 m12 clr'],
+    'sql' => ['type' => 'boolean', 'default' => true],
+];

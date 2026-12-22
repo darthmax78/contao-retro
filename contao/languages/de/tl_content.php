@@ -229,3 +229,33 @@ $GLOBALS['TL_LANG']['tl_content']['aufgaben_bloecke_opt'] = [
     'erledigt' => 'erledigt',
     'verworfen' => 'verworfen',
 ];
+
+// Persönlichkeiten (rg-46)
+$GLOBALS['TL_LANG']['tl_content']['personen_legend'] = 'Persönlichkeiten';
+$GLOBALS['TL_LANG']['tl_content']['personen_rollen'] = [
+    'Rollen',
+    'Nichts angehakt heißt: alle Rollen zeigen.',
+];
+$GLOBALS['TL_LANG']['tl_content']['personen_rollen_opt'] = \Darthmax\RetroBundle\Personen\Rollen::LISTE;
+$GLOBALS['TL_LANG']['tl_content']['personen_status'] = [
+    'Lebensstatus',
+    'Nichts angehakt heißt: lebende und verstorbene Personen zeigen.',
+];
+$GLOBALS['TL_LANG']['tl_content']['personen_status_opt'] = \Darthmax\RetroBundle\Personen\Lebensdaten::STATUS;
+$GLOBALS['TL_LANG']['tl_content']['personen_sortierung'] = [
+    'Reihenfolge',
+    'Nach Nachname, nach Geburtsjahr oder nach der Sortierzahl aus dem Datensatz.',
+];
+$GLOBALS['TL_LANG']['tl_content']['personen_sortierung_opt'] = [
+    'name' => 'nach Nachname',
+    'geburt' => 'nach Geburtsjahr',
+    'sortierung' => 'nach eigener Sortierzahl',
+];
+$GLOBALS['TL_LANG']['tl_content']['personen_max'] = [
+    'Höchstzahl',
+    '0 zeigt alle Personen der Auswahl.',
+];
+$GLOBALS['TL_LANG']['tl_content']['personen_filter'] = [
+    'Filterleiste zeigen',
+    'Suchfeld sowie Auswahl nach Rolle und Status über dem Raster. Erscheint ab vier Kacheln.',
+];

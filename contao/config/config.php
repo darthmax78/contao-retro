@@ -20,6 +20,8 @@ $GLOBALS['BE_MOD']['retro'] = [
         'tables' => ['tl_retro_spiel'],
         'csv_import' => [SpieleImportModul::class, 'erzeugen'],
     ],
+    // rg-46: Persönlichkeiten; Lebensstatus folgt aus dem Sterbejahr, nicht aus einem Feld
+    'retro_personen' => ['tables' => ['tl_retro_person']],
     'retro_firmen' => ['tables' => ['tl_retro_firma']],
     'retro_komponenten' => ['tables' => ['tl_retro_komponente']],
     'retro_zubehoer' => ['tables' => ['tl_retro_zubehoer']],

@@ -1,0 +1,341 @@
+/* ==========================================================================
+   darthmax78/contao-retro – Persönlichkeiten (retro_personen, rg-46) – CRT-Look
+   Template: content_element/retro_personen.html.twig · Filter: public/js/personen.js
+   Farben ausschließlich über die --rg-* Variablen der custom.css (rg-05).
+
+   HTML: div.content-retro-personen > Überschrift + div.rp-block
+           > div.rp-filter + div.rp-raster
+               > a.rp-kachel.is-<status> (div ohne Ziel)
+                   > span.rp-land + span.rp-bild + span.rp-marke + span.rp-name
+                     + span.rp-daten + span.rp-bekannt + span.rp-rollen
+           Im Bildkreis steht entweder das Porträt oder img.rp-silhouette der Rolle.
+           Oben rechts die Flagge des Geburtslands, bei historischen Staaten das Kürzel.
+
+   Statusmarke: lebt = Grün, verstorben = Amber, unbekannt = gedämpfte Tinte.
+   Die Punktform trägt die Information mit (gefüllt / Ring / Strich), damit der
+   Status auch ohne Farbe erkennbar bleibt – wie im Aufgabenblock (rg-41).
+
+   Kontraste (WCAG) auf --rg-feld #0F1B14: Grün 10,7:1 · Amber 10,4:1
+   · Tinte 15,5:1 · gedämpfte Tinte 8,2:1
+   ========================================================================== */
+
+div.content-retro-personen {
+  clear: both;
+  max-width: 1180px;
+  margin: 3rem auto;
+}
+
+div.content-retro-personen > :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 1.5rem;
+  font-family: 'VT323', monospace;
+  font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem);
+  font-weight: normal;            /* VT323 hat keinen Bold-Schnitt */
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--rg-gruen);
+  text-shadow: 0 0 8px rgba(var(--rg-gruen-rgb), 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Filterleiste – ohne Skript bleibt sie wirkungslos, deshalb blendet
+   personen.js sie erst ein (Klasse is-bereit).
+   -------------------------------------------------------------------------- */
+
+div.content-retro-personen .rp-filter {
+  display: none;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.25rem;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--rg-lcd-1);
+  border: 2px solid var(--rg-lcd-3);
+  border-radius: 6px;
+}
+
+div.content-retro-personen .rp-filter.is-bereit {
+  display: flex;
+}
+
+div.content-retro-personen .rp-feld {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+div.content-retro-personen .rp-feld-text {
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-tinte-leise);
+}
+
+div.content-retro-personen .rp-filter :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  background: var(--rg-feld);
+  border: 2px solid var(--rg-lcd-3);
+  border-radius: 4px;
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--rg-tinte);
+}
+
+div.content-retro-personen .rp-filter :is(input, select):focus-visible {
+  border-color: var(--rg-gruen);
+  outline: 2px solid var(--rg-gruen);
+  outline-offset: 2px;
+}
+
+div.content-retro-personen .rp-zaehler {
+  flex: 0 0 auto;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--rg-gruen);
+}
+
+/* --------------------------------------------------------------------------
+   Raster und Kachel
+   -------------------------------------------------------------------------- */
+
+div.content-retro-personen .rp-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 1.5rem;
+}
+
+div.content-retro-personen .rp-kachel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1.5rem 1.25rem 1.6rem;
+  background: var(--rg-feld);
+  border: 2px solid var(--rg-lcd-3);
+  border-radius: 6px;
+  color: var(--rg-tinte);
+  text-align: center;
+  text-decoration: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+div.content-retro-personen a.rp-kachel:hover,
+div.content-retro-personen a.rp-kachel:focus-visible {
+  border-color: var(--rg-gruen);
+  box-shadow: 0 0 18px rgba(var(--rg-gruen-rgb), 0.35);
+  color: var(--rg-tinte);
+}
+
+div.content-retro-personen a.rp-kachel:focus-visible {
+  outline: 2px solid var(--rg-gruen);
+  outline-offset: 3px;
+}
+
+div.content-retro-personen .rp-kachel[hidden] {
+  display: none;
+}
+
+/* Porträt und Platzhalter: immer gleich groß, damit das Raster ruhig bleibt */
+div.content-retro-personen .rp-bild {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  margin-bottom: 0.35rem;
+  background: var(--rg-lcd-1);
+  border: 2px solid var(--rg-lcd-2);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+div.content-retro-personen .rp-bild picture {
+  display: contents;
+}
+
+div.content-retro-personen .rp-bild picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Silhouette als Platzhalter: feste Farbe in der Grafik, gedämpft über die Deckkraft */
+div.content-retro-personen img.rp-silhouette {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  opacity: 0.45;
+}
+
+div.content-retro-personen a.rp-kachel:hover img.rp-silhouette,
+div.content-retro-personen a.rp-kachel:focus-visible img.rp-silhouette {
+  opacity: 0.7;
+}
+
+/* Flagge des Geburtslands: oben rechts, im LCD-Rahmen wie die übrigen Schilder */
+div.content-retro-personen .rp-land {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 20px;
+  padding: 1px;
+  background: var(--rg-lcd-1);
+  border: 1px solid var(--rg-lcd-3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+div.content-retro-personen .rp-land img {
+  display: block;
+  width: 24px;
+  height: 18px;
+  object-fit: cover;
+}
+
+/* Historische Staaten ohne Flaggendatei: Kürzel im Terminal-Stil */
+div.content-retro-personen .rp-land-kuerzel {
+  padding: 0 0.3em;
+  font-family: 'VT323', monospace;
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-decoration: none;          /* Browser unterstreichen abbr[title] */
+  color: var(--rg-tinte-leise);
+  cursor: help;
+}
+
+/* Statusmarke */
+div.content-retro-personen .rp-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.05em 0.75em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+div.content-retro-personen .rp-punkt {
+  width: 0.62em;
+  height: 0.62em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+/* lebt: gefüllter Punkt, Grün */
+div.content-retro-personen .rp-kachel.is-lebt .rp-marke {
+  color: var(--rg-gruen);
+}
+
+div.content-retro-personen .rp-kachel.is-lebt .rp-punkt {
+  background: currentColor;
+}
+
+/* verstorben: Ring in Amber */
+div.content-retro-personen .rp-kachel.is-verstorben .rp-marke {
+  color: var(--rg-amber);
+}
+
+/* unbekannt: gedämpft, Punkt als Strich */
+div.content-retro-personen .rp-kachel.is-unbekannt .rp-marke {
+  color: var(--rg-tinte-leise);
+}
+
+div.content-retro-personen .rp-kachel.is-unbekannt .rp-punkt {
+  height: 0;
+  border-width: 0 0 2px;
+  border-radius: 0;
+}
+
+/* Texte */
+div.content-retro-personen .rp-name {
+  font-family: 'VT323', monospace;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  color: var(--rg-gruen);
+  text-shadow: 0 0 8px rgba(var(--rg-gruen-rgb), 0.35);
+}
+
+div.content-retro-personen .rp-daten {
+  font-family: 'VT323', monospace;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  color: var(--rg-tinte-leise);
+}
+
+/* Alter: Teil der Datumszeile, etwas zurückgenommen */
+div.content-retro-personen .rp-alter {
+  /* als Einheit umbrechen, sonst bleibt das Trennzeichen allein am Zeilenende */
+  white-space: nowrap;
+  color: var(--rg-tinte-leise);
+  opacity: 0.85;
+}
+
+div.content-retro-personen .rp-bekannt {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--rg-tinte);
+  text-wrap: balance;
+}
+
+div.content-retro-personen .rp-rollen {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--rg-tinte-leise);
+}
+
+/* Nur im Backend und in der Vorschau sichtbar */
+div.content-retro-personen .rp-entwurf {
+  padding: 0 0.6em;
+  border: 1px dashed var(--rg-amber);
+  border-radius: 999px;
+  font-family: 'VT323', monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-amber);
+}
+
+div.content-retro-personen :is(.rp-hinweis, .rp-leer) {
+  margin: 1.5rem 0 0;
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  text-align: center;
+  color: var(--rg-tinte-leise);
+}
+
+div.content-retro-personen .rp-leer[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div.content-retro-personen .rp-kachel {
+    transition: none;
+  }
+}

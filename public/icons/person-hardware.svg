@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none" stroke="#4FE38A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- darthmax78/contao-retro – Platzhalter-Silhouette hardware (rg-46).
+       Feste Farbe wie beim Stub-Symbol: wird als <img> eingebunden, dort greift currentColor nicht. -->
+  <circle cx="48" cy="34" r="15"/>
+  <path d="M20 80c0-13.8 12.5-23 28-23s28 9.2 28 23"/>
+  <rect x="60" y="68" width="18" height="18" rx="2"/><path d="M66 68v-5M72 68v-5M66 86v5M72 86v5M60 74h-5M60 80h-5M78 74h5M78 80h5"/>
+</svg>

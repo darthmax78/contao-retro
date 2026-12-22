@@ -1,0 +1,113 @@
+{#
+  Persönlichkeiten (rg-46): Überschrift aus dem Standardfeld (Basistemplate), darunter
+  optional die Filterleiste und das Kachelraster aus tl_retro_person.
+
+  HTML: div.content-retro-personen > Überschrift + form.rp-filter + div.rp-raster
+          > a.rp-kachel.is-<status> (div ohne Ziel)
+              > span.rp-land + span.rp-bild + span.rp-marke + span.rp-name + span.rp-daten
+                + span.rp-bekannt + span.rp-rollen
+
+  Flagge: Geburtsland oben rechts in der Ecke. Für historische Staaten (Sowjetunion, DDR,
+  Tschechoslowakei, Jugoslawien) gibt es keine Flaggendatei – dort steht das Kürzel als abbr.
+  Alter: bei Lebenden das heutige, bei Verstorbenen das Sterbealter; fehlt ein vollständiges
+  Datum, steht gar keines da.
+
+  Status: lebt (grün), verstorben (amber), unbekannt (grau) – kommt aus dem Sterbejahr.
+  Ohne Porträt zeigt die Kachel die Silhouette der Rolle; den Namen trägt die Kachel ohnehin.
+  CSS: public/css/personen.css · Filter: public/js/personen.js
+#}
+{% extends "@Contao/content_element/_base.html.twig" %}
+{% use '@Contao/component/_picture.html.twig' %}
+
+{% block content %}
+    {% if rp_hinweis %}
+        <p class="rp-hinweis">{{ rp_hinweis }}</p>
+    {% else %}
+        <div class="rp-block" data-rp-anzahl="{{ rp_anzahl }}">
+            {% if rp_filter %}
+                <div class="rp-filter" role="search">
+                    <label class="rp-feld">
+                        <span class="rp-feld-text">Suchen</span>
+                        <input type="search" class="rp-suche" placeholder="Name oder Stichwort" autocomplete="off">
+                    </label>
+                    <label class="rp-feld">
+                        <span class="rp-feld-text">Rolle</span>
+                        <select class="rp-wahl-rolle">
+                            <option value="">alle Rollen</option>
+                            {% for schluessel, name in rp_rollen %}
+                                <option value="{{ schluessel }}">{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <label class="rp-feld">
+                        <span class="rp-feld-text">Status</span>
+                        <select class="rp-wahl-status">
+                            <option value="">lebend und verstorben</option>
+                            {% for schluessel, name in rp_status %}
+                                <option value="{{ schluessel }}">{{ name }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                    <p class="rp-zaehler" aria-live="polite"></p>
+                </div>
+            {% endif %}
+
+            <div class="rp-raster">
+                {% for person in rp_kacheln %}
+                    {% set tag = person.href ? 'a' : 'div' %}
+                    <{{ tag }} class="rp-kachel is-{{ person.status }}{{ person.entwurf ? ' is-entwurf' : '' }}"
+                        {%- if person.href %} href="{{ person.href }}"{% endif %}
+                        data-rollen="{{ person.rollen|join(' ') }}"
+                        data-status="{{ person.status }}"
+                        data-suche="{{ person.suche }}">
+                        {% if person.land %}
+                            <span class="rp-land">
+                                {% if person.flagge %}
+                                    <img src="{{ person.flagge }}" alt="Geburtsland: {{ person.land }}" width="24" height="18" loading="lazy">
+                                {% else %}
+                                    <abbr class="rp-land-kuerzel" title="Geburtsland: {{ person.land }}">{{ person.land_kuerzel }}</abbr>
+                                {% endif %}
+                            </span>
+                        {% endif %}
+
+                        <span class="rp-bild">
+                            {% if person.portraet %}
+                                {% with {figure: person.portraet} %}{{ block('picture_component') }}{% endwith %}
+                            {% else %}
+                                <img class="rp-silhouette" src="{{ person.silhouette }}" alt="" width="96" height="96" loading="lazy">
+                            {% endif %}
+                        </span>
+
+                        <span class="rp-marke">
+                            <span class="rp-punkt" aria-hidden="true"></span>{{ person.status_text }}
+                        </span>
+
+                        <span class="rp-name">{{ person.name }}</span>
+
+                        {% if person.lebensdaten %}
+                            <span class="rp-daten">{{ person.lebensdaten }}{% if person.alter is not null %}<span class="rp-alter"> · {{ person.alter }} Jahr{{ 1 == person.alter ? '' : 'e' }}</span>{% endif %}</span>
+                        {% endif %}
+
+                        {% if person.bekannt_fuer %}
+                            <span class="rp-bekannt">{{ person.bekannt_fuer }}</span>
+                        {% endif %}
+
+                        {% if person.rollen_namen %}
+                            <span class="rp-rollen">{{ person.rollen_namen|join(' · ') }}</span>
+                        {% endif %}
+
+                        {% if person.entwurf %}
+                            <span class="rp-entwurf">Entwurf</span>
+                        {% endif %}
+                    </{{ tag }}>
+                {% endfor %}
+            </div>
+
+            <p class="rp-leer" hidden>Keine Person passt zu dieser Auswahl.</p>
+        </div>
+
+        {% if rp_filter %}
+            <script src="{{ rp_skript }}" defer></script>
+        {% endif %}
+    {% endif %}
+{% endblock %}
