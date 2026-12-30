@@ -76,6 +76,29 @@ final class Lebensdaten
     }
 
     /**
+     * Ein einzelnes Datum als Text, für den Steckbrief (rg-47).
+     *
+     * Dasselbe Format wie in zeile(), aber ohne Stern und Kreuz – damit niemand die
+     * fertige Zeile wieder zerlegen muss. „tod“ liefert nur bei Verstorbenen etwas.
+     *
+     * @param array<string, mixed> $person
+     */
+    public static function datumText(array $person, string $feld, bool $volleDaten = false): string
+    {
+        if (!\in_array($feld, ['geburt', 'tod'], true)) {
+            return '';
+        }
+
+        $tot = self::VERSTORBEN === self::status($person);
+
+        if ('tod' === $feld && !$tot) {
+            return '';
+        }
+
+        return self::teil($person, $feld, !($volleDaten && $tot));
+    }
+
+    /**
      * Ein Datum als Text. $nurJahr schneidet Monat und Tag ab (lebende Personen).
      *
      * @param array<string, mixed> $person

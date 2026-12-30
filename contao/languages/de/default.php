@@ -96,3 +96,13 @@ $GLOBALS['TL_LANG']['CTE']['retro_personen'] = [
     'Persönlichkeiten',
     'Kachelübersicht der Menschen hinter den Geräten und Spielen, mit Lebensdaten und Status.',
 ];
+
+// rg-47
+$GLOBALS['TL_LANG']['CTE']['retro_person'] = [
+    'Steckbrief Person',
+    'Lebensdaten, Rollen und Firmen einer Person aus der Personen-Datenbank.',
+];
+$GLOBALS['TL_LANG']['CTE']['retro_person_werke'] = [
+    'Werke der Person',
+    'Geräte und Spiele aus der Datenbank, an denen die Person mitgewirkt hat.',
+];

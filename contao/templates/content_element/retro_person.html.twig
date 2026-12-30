@@ -1,0 +1,84 @@
+{#
+  Steckbrief einer Person (rg-47) – gleiche Form wie der Geräte-Steckbrief.
+
+  Die Überschrift steht in der Titelzeile, daher kein Block "inner" des Basis-Templates.
+  Eine leere Wertzelle macht die Zeile zur Gruppenzeile (retro-table.css), deshalb darf
+  zwischen <td> und </td> kein Leerzeichen stehen.
+  Kein |nl2br: Es maskiert vorab und zeigt gespeicherte Entities (&quot;) dann wörtlich.
+
+  Volle Datumsangaben stehen hier nur bei Verstorbenen; bei Lebenden bleibt es beim Jahr.
+  CSS: public/css/personen.css, Abschnitt Steckbrief (Klassen ps-*).
+#}
+{% extends "@Contao/content_element/_base.html.twig" %}
+{% use '@Contao/component/_picture.html.twig' %}
+
+{% block inner %}
+  {{ block('content') }}
+{% endblock %}
+
+{% block content %}
+  {% if person_entwurf %}
+    <p class="steckbrief-entwurf">Entwurf: Diese Person ist noch nicht veröffentlicht.</p>
+  {% endif %}
+
+  <div class="ps-block{{ person_bild or person_silhouette ? ' has-bild' : '' }}">
+    {% if person_bild or person_silhouette %}
+      <figure class="ps-portraet">
+        <span class="ps-rahmen">
+          {% if person_bild %}
+            {% with {figure: person_bild} %}{{ block('picture_component') }}{% endwith %}
+          {% else %}
+            <img class="ps-silhouette" src="{{ person_silhouette }}" alt="" width="96" height="96" loading="lazy">
+          {% endif %}
+        </span>
+        {% if person_lizenz and person_bild %}
+          <figcaption class="ps-lizenz">{{ person_lizenz }}</figcaption>
+        {% endif %}
+      </figure>
+    {% endif %}
+
+    <div class="ps-inhalt">
+      <div class="steckbrief-kopf ps-kopf">
+        {% if person_kicker %}<p class="steckbrief-kicker">{{ person_kicker }}</p>{% endif %}
+        <{{ person_tag }} class="steckbrief-titel">{{ person_titel }}</{{ person_tag }}>
+
+        <p class="ps-marken">
+          <span class="ps-marke is-{{ person_status }}">
+            <span class="ps-punkt" aria-hidden="true"></span>{{ person_status_text }}
+          </span>
+          {% if person_land %}
+            <span class="ps-land">
+              {% if person_flagge %}
+                <img src="{{ person_flagge }}" alt="Geburtsland: {{ person_land }}" width="24" height="18" loading="lazy">
+              {% else %}
+                <abbr class="ps-land-kuerzel" title="Geburtsland: {{ person_land }}">{{ person_land_kuerzel }}</abbr>
+              {% endif %}
+              <span class="ps-land-name">{{ person_land }}</span>
+            </span>
+          {% endif %}
+        </p>
+
+        {% if person_nummern %}<p class="steckbrief-nummern">{{ person_nummern|join(' · ') }}</p>{% endif %}
+      </div>
+
+      <div class="steckbrief-spalten">
+        <div class="steckbrief-raster">
+          {% for spalte in person_spalten %}
+            <div class="retro-table steckbrief">
+              <table>
+                <tbody>
+                  {% for gruppe in spalte %}
+                    <tr><th scope="row">{{ gruppe.titel }}</th><td></td></tr>
+                    {% for zeile in gruppe.zeilen %}
+                      <tr><th scope="row">{{ zeile.label }}</th><td>{% for teil in zeile.wert|split("\n") %}{{ teil }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td></tr>
+                    {% endfor %}
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

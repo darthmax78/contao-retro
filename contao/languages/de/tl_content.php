@@ -259,3 +259,29 @@ $GLOBALS['TL_LANG']['tl_content']['personen_filter'] = [
     'Filterleiste zeigen',
     'Suchfeld sowie Auswahl nach Rolle und Status über dem Raster. Erscheint ab vier Kacheln.',
 ];
+
+// Steckbrief Person und Werke der Person (rg-47)
+$GLOBALS['TL_LANG']['tl_content']['retro_person'] = [
+    'Person',
+    'Der Datensatz aus Retro-Datenbank › Persönlichkeiten.',
+];
+$GLOBALS['TL_LANG']['tl_content']['person_portraet'] = [
+    'Porträt zeigen',
+    'Bild aus dem Datensatz neben dem Steckbrief. Ohne Bild erscheint die Silhouette der Rolle.',
+];
+$GLOBALS['TL_LANG']['tl_content']['person_quellen'] = [
+    'Quellen zeigen',
+    'Hängt die Quellen aus dem Datensatz als eigene Gruppe an den Steckbrief.',
+];
+$GLOBALS['TL_LANG']['tl_content']['person_werke_arten'] = [
+    'Was zeigen',
+    'Nichts angehakt heißt: Geräte und Spiele zeigen.',
+];
+$GLOBALS['TL_LANG']['tl_content']['person_werke_arten_opt'] = [
+    'geraete' => 'Geräte',
+    'spiele' => 'Spiele',
+];
+$GLOBALS['TL_LANG']['tl_content']['person_werke_max'] = [
+    'Höchstzahl je Tabelle',
+    '0 zeigt alles.',
+];

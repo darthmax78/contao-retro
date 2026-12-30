@@ -563,3 +563,59 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['personen_filter'] = [
     'eval' => ['tl_class' => 'w50 m12 clr'],
     'sql' => ['type' => 'boolean', 'default' => true],
 ];
+
+// Steckbrief Person und Werke der Person (rg-47).
+$GLOBALS['TL_DCA']['tl_content']['palettes']['retro_person'] =
+    '{type_legend},type,headline;'
+    .'{person_legend},retro_person,person_portraet,person_quellen;'
+    .'{template_legend:hide},customTpl;'
+    .'{protected_legend:hide},protected;'
+    .'{expert_legend:hide},guests,cssID;'
+    .'{invisible_legend:hide},invisible,start,stop';
+
+$GLOBALS['TL_DCA']['tl_content']['palettes']['retro_person_werke'] =
+    '{type_legend},type,headline;'
+    .'{person_legend},retro_person,person_werke_arten,person_werke_max;'
+    .'{template_legend:hide},customTpl;'
+    .'{protected_legend:hide},protected;'
+    .'{expert_legend:hide},guests,cssID;'
+    .'{invisible_legend:hide},invisible,start,stop';
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['retro_person'] = [
+    'exclude' => true,
+    'inputType' => 'select',
+    'foreignKey' => 'tl_retro_person.name',
+    'eval' => ['mandatory' => true, 'chosen' => true, 'includeBlankOption' => true, 'tl_class' => 'w50'],
+    'sql' => ['type' => 'integer', 'unsigned' => true, 'default' => 0],
+    'relation' => ['type' => 'hasOne', 'load' => 'lazy'],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['person_portraet'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'eval' => ['tl_class' => 'w50 m12'],
+    'sql' => ['type' => 'boolean', 'default' => false],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['person_quellen'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'eval' => ['tl_class' => 'w50 m12 clr'],
+    'sql' => ['type' => 'boolean', 'default' => false],
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['person_werke_arten'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'options' => ['geraete', 'spiele'],
+    'reference' => &$GLOBALS['TL_LANG']['tl_content']['person_werke_arten_opt'],
+    'eval' => ['multiple' => true, 'tl_class' => 'w50'],
+    'sql' => 'blob NULL',
+];
+
+$GLOBALS['TL_DCA']['tl_content']['fields']['person_werke_max'] = [
+    'exclude' => true,
+    'inputType' => 'text',
+    'eval' => ['rgxp' => 'natural', 'maxval' => 500, 'nospace' => true, 'tl_class' => 'w50'],
+    'sql' => ['type' => 'smallint', 'unsigned' => true, 'default' => 0],
+];

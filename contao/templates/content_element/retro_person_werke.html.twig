@@ -1,0 +1,63 @@
+{#
+  Werke der Person (rg-47): Geräte und Spiele aus der Datenbank, je eine Tabelle
+  im retro-table-Look. Jahr zuerst, weil die Liste chronologisch sortiert ist.
+
+  Die Überschriften nutzen die Klasse steckbrief-kicker aus steckbrief.css – sie bringt
+  den Terminal-Prompt „> … ───“ schon mit, deshalb steht hier nur das blanke Wort.
+
+  Die Spalte „Mitwirkung“ bleibt leer, solange der Name nicht in den Feldern
+  programmierer, grafiker oder musiker des Spiels steht (Freitext bis rg-48).
+  CSS: public/css/personen.css, Abschnitt Werke (Klassen pw-*).
+#}
+{% extends "@Contao/content_element/_base.html.twig" %}
+
+{% block content %}
+  {% if werke_hinweis %}
+    <p class="pw-hinweis">{{ werke_hinweis }}</p>
+  {% else %}
+    {% if werke_geraete %}
+      <div class="pw-teil">
+        <p class="steckbrief-kicker pw-titel">Geräte</p>
+        <div class="retro-table pw-tabelle">
+          <table>
+            <thead>
+              <tr><th scope="col">Jahr</th><th scope="col">Gerät</th><th scope="col">Art</th></tr>
+            </thead>
+            <tbody>
+              {% for geraet in werke_geraete %}
+                <tr{{ geraet.published ? '' : ' class="is-entwurf"' }}>
+                  <td data-label="Jahr">{{ geraet.jahr ?? '–' }}</td>
+                  <td data-label="Gerät">{{ geraet.name }}</td>
+                  <td data-label="Art">{{ geraet.typ_text }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if werke_spiele %}
+      <div class="pw-teil">
+        <p class="steckbrief-kicker pw-titel">Spiele</p>
+        <div class="retro-table pw-tabelle">
+          <table>
+            <thead>
+              <tr><th scope="col">Jahr</th><th scope="col">Titel</th><th scope="col">Gerät</th><th scope="col">Mitwirkung</th></tr>
+            </thead>
+            <tbody>
+              {% for spiel in werke_spiele %}
+                <tr{{ spiel.published ? '' : ' class="is-entwurf"' }}>
+                  <td data-label="Jahr">{{ spiel.jahr ?? '–' }}</td>
+                  <td data-label="Titel">{{ spiel.name }}</td>
+                  <td data-label="Gerät">{{ spiel.geraet }}</td>
+                  <td data-label="Mitwirkung">{{ spiel.mitwirkung|join(' · ') }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  {% endif %}
+{% endblock %}

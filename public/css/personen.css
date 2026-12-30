@@ -339,3 +339,196 @@ div.content-retro-personen .rp-leer[hidden] {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Steckbrief Person (retro_person, rg-47)
+   Template: content_element/retro_person.html.twig
+   Die Tabellen selbst kommen aus retro-table.css und steckbrief.css – hier steht
+   nur, was dazukommt: Porträt neben dem Steckbrief, Statusmarke und Flagge.
+   ========================================================================== */
+
+div.content-retro-person {
+  clear: both;
+  margin: 2.5rem auto;
+}
+
+div.content-retro-person .ps-block.has-bild {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+div.content-retro-person .ps-inhalt {
+  flex: 1 1 320px;
+  min-width: 0;                   /* sonst sprengen lange Werte die Tabelle */
+}
+
+div.content-retro-person .ps-portraet {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: center;
+}
+
+div.content-retro-person .ps-rahmen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 170px;
+  background: var(--rg-lcd-1);
+  border: 2px solid var(--rg-lcd-2);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+div.content-retro-person .ps-rahmen picture {
+  display: contents;
+}
+
+div.content-retro-person .ps-rahmen picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+div.content-retro-person img.ps-silhouette {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  opacity: 0.45;
+}
+
+div.content-retro-person .ps-lizenz {
+  max-width: 170px;
+  margin: 0.5rem auto 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--rg-tinte-leise);
+}
+
+/* Statusmarke und Geburtsland unter der Überschrift */
+div.content-retro-person .ps-marken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 0 0 0.5rem;
+}
+
+div.content-retro-person .ps-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.05em 0.75em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+div.content-retro-person .ps-punkt {
+  width: 0.62em;
+  height: 0.62em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+div.content-retro-person .ps-marke.is-lebt {
+  color: var(--rg-gruen);
+}
+
+div.content-retro-person .ps-marke.is-lebt .ps-punkt {
+  background: currentColor;
+}
+
+div.content-retro-person .ps-marke.is-verstorben {
+  color: var(--rg-amber);
+}
+
+div.content-retro-person .ps-marke.is-unbekannt {
+  color: var(--rg-tinte-leise);
+}
+
+div.content-retro-person .ps-marke.is-unbekannt .ps-punkt {
+  height: 0;
+  border-width: 0 0 2px;
+  border-radius: 0;
+}
+
+div.content-retro-person .ps-land {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: 'VT323', monospace;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--rg-tinte-leise);
+}
+
+div.content-retro-person .ps-land img {
+  display: block;
+  width: 24px;
+  height: 18px;
+  border: 1px solid var(--rg-lcd-3);
+  object-fit: cover;
+}
+
+div.content-retro-person .ps-land-kuerzel {
+  padding: 0 0.3em;
+  border: 1px solid var(--rg-lcd-3);
+  border-radius: 3px;
+  text-decoration: none;          /* Browser unterstreichen abbr[title] */
+  cursor: help;
+}
+
+@media (max-width: 600px) {
+  div.content-retro-person .ps-block.has-bild {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Werke der Person (retro_person_werke, rg-47)
+   Template: content_element/retro_person_werke.html.twig
+   Tabellenoptik aus retro-table.css; die Überschriften nutzen steckbrief-kicker.
+   ========================================================================== */
+
+div.content-retro-person-werke {
+  clear: both;
+  margin: 2.5rem auto;
+}
+
+div.content-retro-person-werke .pw-teil + .pw-teil {
+  margin-top: 2rem;
+}
+
+div.content-retro-person-werke .pw-titel {
+  margin-bottom: 0.75rem;
+}
+
+/* Unveröffentlichtes sieht nur das Backend und die Vorschau */
+div.content-retro-person-werke tr.is-entwurf td {
+  color: var(--rg-tinte-leise);
+  font-style: italic;
+}
+
+div.content-retro-person-werke .pw-hinweis {
+  margin: 0;
+  font-family: 'VT323', monospace;
+  font-size: 1.3rem;
+  color: var(--rg-tinte-leise);
+}
+
+@media (max-width: 600px) {
+  /* Gestapelte Zeilen brauchen den Spaltennamen davor – wie beim Element Unterschiede */
+  div.content-retro-person-werke .retro-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--rg-tinte-leise);
+  }
+}
