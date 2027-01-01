@@ -77,6 +77,14 @@ final class PersonSteckbriefBauer
             'Status' => $this->status($person),
         ])];
 
+        // Familie (rg-49): nur Jahre, nie volle Daten – die Felder dafür gibt es gar nicht
+        $gruppen[] = ['titel' => 'Familie', 'zeilen' => $this->zeilen([
+            'Familienstand' => Familie::stand($person),
+            'Partnerin/Partner' => Familie::partnerZeile($person),
+            'Kinder' => $this->text($person['kinder'] ?? ''),
+            'Eltern' => $this->text($person['eltern'] ?? ''),
+        ])];
+
         $gruppen[] = ['titel' => 'Wirken', 'zeilen' => $this->zeilen([
             'Bekannt für' => $this->text($person['bekannt_fuer'] ?? ''),
             'Firmen' => implode("\n", $this->lader->firmenNamen(StringUtil::deserialize($person['firmen'], true))),

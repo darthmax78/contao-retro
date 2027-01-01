@@ -1,5 +1,6 @@
 <?php
 
+use Darthmax\RetroBundle\Personen\Familie;
 use Darthmax\RetroBundle\Personen\Laender;
 use Darthmax\RetroBundle\Personen\Rollen;
 
@@ -8,6 +9,7 @@ use Darthmax\RetroBundle\Personen\Rollen;
 $GLOBALS['TL_LANG']['tl_retro_person']['person_legend'] = 'Person';
 $GLOBALS['TL_LANG']['tl_retro_person']['leben_legend'] = 'Lebensdaten';
 $GLOBALS['TL_LANG']['tl_retro_person']['wirken_legend'] = 'Wirken';
+$GLOBALS['TL_LANG']['tl_retro_person']['familie_legend'] = 'Familie';
 $GLOBALS['TL_LANG']['tl_retro_person']['verbindung_legend'] = 'Verbindungen';
 $GLOBALS['TL_LANG']['tl_retro_person']['bild_legend'] = 'Porträt';
 $GLOBALS['TL_LANG']['tl_retro_person']['text_legend'] = 'Text';
@@ -34,6 +36,16 @@ $GLOBALS['TL_LANG']['tl_retro_person']['tod_monat'] = ['Sterbemonat', 'Unbekannt
 $GLOBALS['TL_LANG']['tl_retro_person']['tod_tag'] = ['Sterbetag', 'Unbekannt? Feld leer lassen.'];
 $GLOBALS['TL_LANG']['tl_retro_person']['tod_text'] = ['Tod als Text', 'Überschreibt die Anzeige, zum Beispiel „1994 oder 1995“.'];
 $GLOBALS['TL_LANG']['tl_retro_person']['status_unbekannt'] = ['Status unbekannt', 'Nur setzen, wenn wirklich nicht belegbar ist, ob die Person noch lebt. Die Kachel zeigt dann eine graue Marke.'];
+
+// Familie (rg-49) – nur Jahre, keine vollen Daten, auch wenn die Quelle sie nennt
+$GLOBALS['TL_LANG']['tl_retro_person']['familienstand'] = ['Familienstand', 'Bei Verstorbenen der Stand zum Todeszeitpunkt. Nicht belegt? Leer lassen.'];
+$GLOBALS['TL_LANG']['tl_retro_person']['familienstand_opt'] = Familie::LISTE;
+$GLOBALS['TL_LANG']['tl_retro_person']['partner'] = ['Partnerin oder Partner', 'Nur mit Beleg – und nur, wenn die Verbindung öffentlich bekannt ist.'];
+$GLOBALS['TL_LANG']['tl_retro_person']['partner_seit_jahr'] = ['Verbunden ab', 'Nur das Jahr. Ein volles Hochzeitsdatum gehört nicht auf die Seite, solange der Partner lebt.'];
+$GLOBALS['TL_LANG']['tl_retro_person']['partner_bis_jahr'] = ['Verbunden bis', 'Leer lassen, wenn die Verbindung bis zum Tod oder bis heute bestand.'];
+$GLOBALS['TL_LANG']['tl_retro_person']['partner_text'] = ['Partner als Text', 'Überschreibt die Anzeige, zum Beispiel „Kari Ann Owen (1996 bis zu seinem Tod)“ oder „zweimal verheiratet“.'];
+$GLOBALS['TL_LANG']['tl_retro_person']['kinder'] = ['Kinder', 'Anzahl oder Namen, zum Beispiel „zwei Kinder“. Namen lebender Kinder nur, wenn sie selbst öffentlich bekannt sind.'];
+$GLOBALS['TL_LANG']['tl_retro_person']['eltern'] = ['Eltern', 'Nur, wenn die Herkunft Teil der Geschichte ist, zum Beispiel „Forrest und Ann Warner; einziges Kind“.'];
 
 $GLOBALS['TL_LANG']['tl_retro_person']['rollen'] = ['Rollen', 'Mehrfachauswahl. Die erste gewählte Rolle bestimmt die Silhouette, wenn kein Porträt hinterlegt ist.'];
 $GLOBALS['TL_LANG']['tl_retro_person']['rollen_opt'] = Rollen::LISTE;

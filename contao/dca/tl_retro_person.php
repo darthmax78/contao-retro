@@ -2,6 +2,7 @@
 
 use Contao\DataContainer;
 use Contao\DC_Table;
+use Darthmax\RetroBundle\Personen\Familie;
 use Darthmax\RetroBundle\Personen\Laender;
 use Darthmax\RetroBundle\Personen\Rollen;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
@@ -18,6 +19,9 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
  *
  * Umgang mit lebenden Personen: nur das Geburtsjahr pflegen, keinen vollen Geburtstag und
  * keinen Wohnort. Die Ausgabe schneidet Monat und Tag bei Lebenden ohnehin ab. Quelle ist Pflicht.
+ *
+ * Familie (rg-49): Angehörige sind meist keine Personen der Zeitgeschichte. Deshalb gibt es
+ * dort nur Jahreszahlen und keine vollen Daten – auch dann nicht, wenn die Quelle sie nennt.
  */
 $GLOBALS['TL_DCA']['tl_retro_person'] = [
     'config' => [
@@ -51,6 +55,7 @@ $GLOBALS['TL_DCA']['tl_retro_person'] = [
         'default' => '{person_legend},name,vorname,nachname,spitzname,sortierung;'
             .'{leben_legend},geburt_jahr,geburt_monat,geburt_tag,geburt_text,geburtsort,land,'
             .'tod_jahr,tod_monat,tod_tag,tod_text,status_unbekannt;'
+            .'{familie_legend},familienstand,partner,partner_seit_jahr,partner_bis_jahr,partner_text,kinder,eltern;'
             .'{wirken_legend},rollen,bekannt_fuer,firmen,aktiv_von,aktiv_bis;'
             .'{verbindung_legend},geraete,spiele;'
             .'{bild_legend},portraet,portraet_lizenz;'
@@ -168,6 +173,47 @@ $GLOBALS['TL_DCA']['tl_retro_person'] = [
             'filter' => true,
             'eval' => ['tl_class' => 'w50 m12 clr'],
             'sql' => ['type' => 'boolean', 'default' => false],
+        ],
+
+        // Familie (rg-49) – bewusst nur Jahreszahlen, siehe Familie::class
+        'familienstand' => [
+            'inputType' => 'select',
+            'filter' => true,
+            'options' => array_keys(Familie::LISTE),
+            'reference' => &$GLOBALS['TL_LANG']['tl_retro_person']['familienstand_opt'],
+            'eval' => ['includeBlankOption' => true, 'tl_class' => 'w50 clr'],
+            'sql' => ['type' => 'string', 'length' => 16, 'default' => ''],
+        ],
+        'partner' => [
+            'inputType' => 'text',
+            'search' => true,
+            'eval' => ['maxlength' => 128, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'string', 'length' => 128, 'default' => ''],
+        ],
+        'partner_seit_jahr' => [
+            'inputType' => 'text',
+            'eval' => ['rgxp' => 'natural', 'minval' => 1800, 'maxval' => 2100, 'nospace' => true, 'tl_class' => 'w50 clr'],
+            'sql' => ['type' => 'smallint', 'unsigned' => true, 'notnull' => false],
+        ],
+        'partner_bis_jahr' => [
+            'inputType' => 'text',
+            'eval' => ['rgxp' => 'natural', 'minval' => 1800, 'maxval' => 2100, 'nospace' => true, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'smallint', 'unsigned' => true, 'notnull' => false],
+        ],
+        'partner_text' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 128, 'tl_class' => 'long clr'],
+            'sql' => ['type' => 'string', 'length' => 128, 'default' => ''],
+        ],
+        'kinder' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 128, 'tl_class' => 'w50 clr'],
+            'sql' => ['type' => 'string', 'length' => 128, 'default' => ''],
+        ],
+        'eltern' => [
+            'inputType' => 'text',
+            'eval' => ['maxlength' => 255, 'tl_class' => 'w50'],
+            'sql' => ['type' => 'string', 'length' => 255, 'default' => ''],
         ],
 
         // Wirken
