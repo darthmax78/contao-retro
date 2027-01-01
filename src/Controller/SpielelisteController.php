@@ -10,6 +10,7 @@ use Contao\CoreBundle\DependencyInjection\Attribute\AsContentElement;
 use Contao\CoreBundle\Security\Authentication\Token\TokenChecker;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
+use Darthmax\RetroBundle\Spiele\Bedeutung;
 use Darthmax\RetroBundle\Spiele\Genres;
 use Darthmax\RetroBundle\Spiele\SpieleLader;
 use Darthmax\RetroBundle\Spiele\SpieleStatistik;
@@ -92,6 +93,7 @@ class SpielelisteController extends AbstractContentElementController
 
         return [
             'name' => $text($s['name']),
+            'badges' => Bedeutung::badges(StringUtil::deserialize($s['bedeutung'] ?? null, true)),
             'entwurf' => !$s['published'],
             'zellen' => [
                 'jahr' => ['text' => $jahr > 0 ? (string) $jahr : '', 'wert' => $jahr > 0 ? (string) $jahr : ''],

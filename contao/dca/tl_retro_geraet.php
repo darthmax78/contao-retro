@@ -42,6 +42,18 @@ $fuss = '{markt_legend},verkauft_stueck,verkauft_text,produktionsende_jahr,produ
     .'{publish_legend},published';
 $system = '{system_legend},eingabe_text,system_text;';
 
+// Plattform (rg-50): Software-Plattformen wie MS-DOS, Windows 9x, PLATO oder Arcade.
+// Sie haben kein Gehaeuse, kein Display, kein Gewicht und keine Verkaufszahl - deshalb
+// faellt hier alles weg, was ein Geraet beschreibt. Was bleibt: Name, System, Medien,
+// Besonderheiten. Die Spiele haengen genauso daran wie an einer Konsole.
+$plattform = '{titel_legend},name,alias,typ,generation,bits;'
+    .$system
+    .'{medien_legend},medium,medium_text;'
+    .'{extras_legend},besonderheiten,weitere;'
+    .'{artikel_legend},artikel;'
+    .'{pruefung_legend},pruefstatus,geprueft_am,pruefnotiz;'
+    .'{publish_legend},published';
+
 $GLOBALS['TL_DCA']['tl_retro_geraet'] = [
     'config' => [
         'dataContainer' => DC_Table::class,
@@ -93,6 +105,7 @@ $GLOBALS['TL_DCA']['tl_retro_geraet'] = [
         'handheld' => $kopf.$speicher.$bildGeraet.$rest.$gehaeuse.$fuss,
         'homecomputer' => $kopf.$speicher.$bildTv.$rest.$system.$gehaeuse.$fuss,
         'pda' => $kopf.$speicher.$bildGeraet.$rest.$system.$gehaeuse.$fuss,
+        'plattform' => $plattform,
     ],
 
     'fields' => [
@@ -118,7 +131,7 @@ $GLOBALS['TL_DCA']['tl_retro_geraet'] = [
             'inputType' => 'select',
             'filter' => true,
             'sorting' => true,
-            'options' => ['konsole', 'handheld', 'homecomputer', 'pda'],
+            'options' => ['konsole', 'handheld', 'homecomputer', 'pda', 'plattform'],
             'reference' => &$GLOBALS['TL_LANG']['tl_retro_geraet']['typ_opt'],
             'eval' => ['mandatory' => true, 'submitOnChange' => true, 'tl_class' => 'w50'],
             'sql' => ['type' => 'string', 'length' => 16, 'default' => 'konsole'],

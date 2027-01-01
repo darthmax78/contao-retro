@@ -13,6 +13,7 @@ use Contao\CoreBundle\Image\Studio\Studio;
 use Contao\CoreBundle\Security\Authentication\Token\TokenChecker;
 use Contao\CoreBundle\Twig\FragmentTemplate;
 use Contao\StringUtil;
+use Darthmax\RetroBundle\Spiele\Bedeutung;
 use Darthmax\RetroBundle\Spiele\DisplayFaerber;
 use Darthmax\RetroBundle\Spiele\Genres;
 use Darthmax\RetroBundle\Spiele\SpieleLader;
@@ -57,7 +58,8 @@ class SpielegalerieController extends AbstractContentElementController
 
         $this->tagResponse(['contao.db.tl_retro_spiel']);
 
-        $spiele = $this->lader->galerie($geraete, $max, $backend || $this->tokenChecker->isPreviewMode());
+        $bedeutung = array_map('strval', StringUtil::deserialize($model->spielegalerie_bedeutung, true));
+        $spiele = $this->lader->galerie($geraete, $max, $backend || $this->tokenChecker->isPreviewMode(), $bedeutung);
 
         if (!$spiele && !$backend) {
             return new Response();
@@ -148,6 +150,7 @@ class SpielegalerieController extends AbstractContentElementController
                 'gruppe' => $gruppe,
                 'weitere' => $weitere,
                 'anzahl' => \count($weitere) + ($figur || $display ? 1 : 0),
+                'badges' => Bedeutung::badges(StringUtil::deserialize($spiel['bedeutung'] ?? null, true)),
                 'entwurf' => !$spiel['published'],
                 'nativ' => $nativ ?? false,
             ];
@@ -157,7 +160,7 @@ class SpielegalerieController extends AbstractContentElementController
 
         $template->set('sg_titel', trim((string) ($headline['value'] ?? '')));
         $template->set('sg_spiele', $eintraege);
-        $template->set('sg_hinweis', $eintraege ? '' : ($geraete ? 'Für diese Geräte ist noch kein Spiel „In der Galerie zeigen“ markiert.' : 'Bitte mindestens ein Gerät wählen.'));
+        $template->set('sg_hinweis', $eintraege ? '' : ($geraete ? ($bedeutung ? 'Für diese Geräte ist kein Spiel mit der gewählten Bedeutung markiert.' : 'Für diese Geräte ist noch kein Spiel „In der Galerie zeigen“ markiert.') : 'Bitte mindestens ein Gerät wählen.'));
 
         return $template->getResponse();
     }

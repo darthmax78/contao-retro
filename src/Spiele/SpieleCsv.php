@@ -36,6 +36,8 @@ final class SpieleCsv
         'programmierer' => 'programmierer', 'programmer' => 'programmierer', 'programmers' => 'programmierer', 'coder' => 'programmierer',
         'screenshots' => 'screenshots', 'screenshot' => 'screenshots', 'bilder' => 'screenshots',
         'status' => 'status', 'art' => 'status', 'typ' => 'status', 'type' => 'status',
+        'bedeutung' => 'bedeutung', 'kuratierung' => 'bedeutung', 'einstufung' => 'bedeutung',
+        'medium' => 'medium_text', 'datentraeger' => 'medium_text', 'mediumtext' => 'medium_text',
         'galerie' => 'galerie', 'gallery' => 'galerie',
         'sortierung' => 'sortierung', 'sort' => 'sortierung', 'reihenfolge' => 'sortierung',
         'quelle' => 'quelle_text', 'source' => 'quelle_text',

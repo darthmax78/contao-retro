@@ -1,5 +1,6 @@
 <?php
 
+use Darthmax\RetroBundle\Spiele\Bedeutung;
 use Darthmax\RetroBundle\Spiele\Genres;
 use Darthmax\RetroBundle\Spiele\Status;
 
@@ -8,6 +9,7 @@ $l = &$GLOBALS['TL_LANG']['tl_retro_spiel'];
 $l['spiel_legend'] = 'Spiel';
 $l['firmen_legend'] = 'Firmen';
 $l['markt_legend'] = 'Erscheinen';
+$l['technik_legend'] = 'Systemanforderungen';
 $l['bilder_legend'] = 'Screenshots';
 $l['galerie_legend'] = 'Galerie im Konsolenartikel';
 $l['text_legend'] = 'Beschreibung und Quelle';
@@ -20,6 +22,8 @@ $l['genre_opt'] = Genres::LISTE;
 $l['spieler'] = ['Spieler', 'z. B. „1“, „1–4 (ComLynx)“'];
 $l['status'] = ['Status', 'Was die Spielestatistik mitzählt. „Offiziell erschienen“ = zur Lebenszeit der Plattform regulär im Handel.'];
 $l['status_opt'] = Status::LISTE;
+$l['bedeutung'] = ['Bedeutung', 'Warum steht dieses Spiel in der Datenbank? Mehrfachauswahl, darf leer bleiben. Die Auswahl erscheint als Marke am Spiel.'];
+$l['bedeutung_opt'] = Bedeutung::LISTE;
 $l['entwickler'] = ['Entwickler', 'Aus dem Firmen-Katalog.'];
 $l['publisher'] = ['Publisher', 'Aus dem Firmen-Katalog.'];
 $l['team_legend'] = 'Team';
@@ -33,6 +37,10 @@ $l['tag'] = ['Tag', 'Optional, 1–31.'];
 $l['region'] = ['Region', 'Region der Angabe, z. B. „USA“ oder „EU“.'];
 $l['modellnummer'] = ['Modellnummer', 'z. B. „PA2025“.'];
 $l['modul_kb'] = ['Modulgröße (KB)', 'z. B. 128, 256, 512 oder 1024.'];
+$l['medium_text'] = ['Datenträger', 'Im Klartext, z. B. „3× 3,5-Zoll-Diskette“ oder „CD-ROM“. Für Module reicht die Modulgröße.'];
+$l['systemanforderungen'] = ['Systemanforderungen', 'Je Zeile eine Angabe – bei DOS typisch Prozessor, Arbeitsspeicher, Grafik, Sound und DOS-Version. Bei Modulen leer lassen.'];
+$l['sysanf_anforderung'] = 'Anforderung';
+$l['sysanf_wert'] = 'Wert';
 $l['screenshots'] = ['Screenshots', 'Höchstens 6. Das erste Bild der Sortierung steht in der Galerie, alle zusammen in der Großansicht.'];
 $l['galerie'] = ['In der Galerie zeigen', 'Das Spiel erscheint im Element „Spielegalerie“ seines Geräts.'];
 $l['sortierung'] = ['Sortierung in der Galerie', 'Kleinere Zahl weiter vorne. 0 = nach den nummerierten, alphabetisch.'];

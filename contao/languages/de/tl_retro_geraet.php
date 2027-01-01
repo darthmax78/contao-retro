@@ -86,7 +86,7 @@ $l['geprueft_am'] = ['Geprüft am', 'Datum des letzten Faktenchecks.'];
 $l['pruefnotiz'] = ['Prüfnotiz', 'Offene Widersprüche und interne Hinweise. Wird nicht ausgegeben.'];
 $l['published'] = ['Veröffentlicht', 'Nur veröffentlichte Geräte erscheinen im Frontend.'];
 
-$l['typ_opt'] = ['konsole' => 'Konsole', 'handheld' => 'Handheld', 'homecomputer' => 'Homecomputer', 'pda' => 'PDA'];
+$l['typ_opt'] = ['konsole' => 'Konsole', 'handheld' => 'Handheld', 'homecomputer' => 'Homecomputer', 'pda' => 'PDA', 'plattform' => 'Plattform'];
 $l['medium_opt'] = [
     'modul' => 'Modul', 'karte' => 'Speicherkarte', 'kassette' => 'Kassette', 'diskette' => 'Diskette',
     'cd' => 'CD', 'dvd' => 'DVD', 'umd' => 'UMD', 'bluray' => 'Blu-ray', 'festspeicher' => 'Festspeicher',

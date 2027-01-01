@@ -38,7 +38,7 @@
           <tbody>
             {% for z in sl_zeilen %}
               <tr{% if z.entwurf %} class="sl-entwurf"{% endif %}>
-                <th scope="row">{{ z.name }}</th>
+                <th scope="row">{{ z.name }}{% if z.badges %}<span class="sl-badges">{% for b in z.badges %}<span class="rg-badge rg-badge--{{ b.schluessel }}" title="{{ b.titel }}"><span class="rg-badge-kuerzel" aria-hidden="true">{{ b.kuerzel }}</span><span class="rg-badge-text">{{ b.text }}</span></span>{% endfor %}</span>{% endif %}</th>
                 {% for schluessel, label in sl_spalten %}
                   {% set zelle = z.zellen[schluessel] %}
                   <td class="sl-{{ schluessel }}" data-label="{{ label }}"{% if zelle.wert %} data-wert="{{ zelle.wert }}"{% endif %}>{{ zelle.text }}</td>

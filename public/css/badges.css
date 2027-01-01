@@ -1,0 +1,100 @@
+/*
+ * Kuratierungs-Marken (rg-50) – Klassiker, Meilenstein, Vergessener Diamant.
+ *
+ * Eigene Datei, weil die Marke an mehreren Stellen auftaucht: Spielegalerie, Spieleliste
+ * und später die Spiel-Detailseite. Sie gehört damit keinem dieser Bausteine allein.
+ *
+ * Grundsatz wie bei der Statusmarke der Personen (rg-46): Die Marke trägt ihre Aussage
+ * auch ohne Farbe. Auf schmalen Kacheln steht das Kürzel (KL, ME, VD), ab 420 px der
+ * ganze Text – nie nur ein farbiger Punkt. Farben aus den --rg-* Variablen der custom.css,
+ * mit Rückfallwerten, falls die Variable einmal fehlt.
+ */
+
+.rg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.12em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: "VT323", ui-monospace, monospace;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgb(0 0 0 / 45%);
+}
+
+/* Kürzel auf schmalen Flächen, ab 420 px weicht es dem ausgeschriebenen Text */
+.rg-badge-text {
+  display: none;
+}
+
+@media (min-width: 420px) {
+  .rg-badge-kuerzel {
+    display: none;
+  }
+
+  .rg-badge-text {
+    display: inline;
+  }
+}
+
+/* Klassiker: das vertraute LCD-Grün der Seite */
+.rg-badge--klassiker {
+  color: var(--rg-gruen, #4fe38a);
+}
+
+/* Meilenstein: Amber – dieselbe Farbe, mit der die Seite „etwas Besonderes“ markiert */
+.rg-badge--meilenstein {
+  color: var(--rg-amber, #ffb000);
+}
+
+/*
+ * Vergessener Diamant: kühles Türkis, damit er sich von Grün und Amber abhebt.
+ * Für diesen Ton gibt es noch keine --rg-* Variable in der custom.css. Der Wert steht
+ * deshalb hier fest, mit --rg-tuerkis als Haken: Sobald die Variable im Theme angelegt
+ * wird, zieht die Marke sie automatisch. Der Ton ist derselbe wie beim Game-Boy-Light-
+ * Display (rg-32), damit die Seite nicht noch eine weitere Farbe bekommt.
+ */
+.rg-badge--diamant {
+  color: var(--rg-tuerkis, #26d29e);
+}
+
+/* Galerie: eigene Zeile unter dem Namen, damit lange Namen nicht umbrechen */
+.sg-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin: 0.15em 0 0;
+}
+
+/* Liste: direkt hinter dem Namen in der Zeile */
+.sl-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-left: 0.5em;
+  vertical-align: middle;
+}
+
+/* In der Tabelle bleibt es beim Kürzel – sonst sprengt die Marke die Namensspalte */
+.sl-badges .rg-badge-kuerzel {
+  display: inline;
+}
+
+.sl-badges .rg-badge-text {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rg-badge {
+    transition: background-color 0.2s ease;
+  }
+}
+
+.sg-spiel:hover .rg-badge,
+tr:hover .rg-badge {
+  background: rgb(0 0 0 / 70%);
+}

@@ -205,7 +205,7 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['quellen_kennung'] = [
 $GLOBALS['TL_DCA']['tl_content']['palettes']['retro_spielegalerie'] =
     '{type_legend},type,headline;'
     .'{geraet_legend},retro_geraete;'
-    .'{spielegalerie_legend},spielegalerie_display,spielegalerie_angaben,spielegalerie_max,size;'
+    .'{spielegalerie_legend},spielegalerie_display,spielegalerie_angaben,spielegalerie_bedeutung,spielegalerie_max,size;'
     .'{template_legend:hide},customTpl;'
     .'{protected_legend:hide},protected;'
     .'{expert_legend:hide},guests,cssID;'
@@ -218,6 +218,18 @@ $GLOBALS['TL_DCA']['tl_content']['fields']['spielegalerie_angaben'] = [
     'reference' => &$GLOBALS['TL_LANG']['tl_content']['spielegalerie_angaben_opt'],
     'default' => ['jahr', 'genre'],
     'eval' => ['multiple' => true, 'tl_class' => 'w50 clr'],
+    'sql' => 'blob NULL',
+];
+
+// Kuratierung (rg-50): Galerie auf Klassiker, Meilensteine oder vergessene Diamanten
+// einschränken. Leer = alle Spiele mit „In der Galerie zeigen“, wie bisher.
+// Damit entsteht eine Seite wie „Vergessene Diamanten“ ohne eigene Pflegeliste.
+$GLOBALS['TL_DCA']['tl_content']['fields']['spielegalerie_bedeutung'] = [
+    'exclude' => true,
+    'inputType' => 'checkbox',
+    'options' => array_keys(Darthmax\RetroBundle\Spiele\Bedeutung::LISTE),
+    'reference' => &$GLOBALS['TL_LANG']['tl_retro_spiel']['bedeutung_opt'],
+    'eval' => ['multiple' => true, 'tl_class' => 'w50'],
     'sql' => 'blob NULL',
 ];
 

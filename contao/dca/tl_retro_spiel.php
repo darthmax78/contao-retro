@@ -2,6 +2,7 @@
 
 use Contao\DataContainer;
 use Contao\DC_Table;
+use Darthmax\RetroBundle\Spiele\Bedeutung;
 use Darthmax\RetroBundle\Spiele\Genres;
 use Darthmax\RetroBundle\Spiele\Status;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
@@ -46,10 +47,11 @@ $GLOBALS['TL_DCA']['tl_retro_spiel'] = [
         ],
     ],
     'palettes' => [
-        'default' => '{spiel_legend},name,geraet,genre,spieler,status;'
+        'default' => '{spiel_legend},name,geraet,genre,spieler,status,bedeutung;'
             .'{firmen_legend},entwickler,publisher;'
             .'{team_legend},programmierer,grafiker,musiker;'
-            .'{markt_legend},jahr,monat,tag,region,modellnummer,modul_kb;'
+            .'{markt_legend},jahr,monat,tag,region,modellnummer,modul_kb,medium_text;'
+            .'{technik_legend},systemanforderungen;'
             .'{bilder_legend},screenshots;'
             .'{galerie_legend},galerie,sortierung;'
             .'{text_legend},teaser,beschreibung,quelle_text;'
@@ -166,6 +168,41 @@ $GLOBALS['TL_DCA']['tl_retro_spiel'] = [
             'inputType' => 'text',
             'eval' => ['rgxp' => 'natural', 'nospace' => true, 'tl_class' => 'w50'],
             'sql' => ['type' => 'integer', 'unsigned' => true, 'notnull' => false],
+        ],
+
+        // Datentraeger im Klartext (rg-50): „3x 3,5-Zoll-Diskette“, „CD-ROM“. modul_kb bleibt
+        // fuer Module; bei einem Diskettenspiel waere eine KB-Zahl ohnehin sinnlos.
+        'medium_text' => [
+            'inputType' => 'text',
+            'search' => true,
+            'eval' => ['maxlength' => 128, 'tl_class' => 'w50 clr'],
+            'sql' => ['type' => 'string', 'length' => 128, 'default' => ''],
+        ],
+
+        // Kuratierung (rg-50) – siehe Bedeutung::class. Darf leer bleiben.
+        'bedeutung' => [
+            'inputType' => 'checkbox',
+            'filter' => true,
+            'options' => array_keys(Bedeutung::LISTE),
+            'reference' => &$GLOBALS['TL_LANG']['tl_retro_spiel']['bedeutung_opt'],
+            'eval' => ['multiple' => true, 'tl_class' => 'clr'],
+            'sql' => ['type' => 'blob', 'notnull' => false],
+        ],
+
+        // Systemanforderungen (rg-50) als freie Zeilen statt fester Spalten: Bei DOS zaehlen
+        // CPU, RAM, Grafik, Sound und Medium, beim Amiga ganz andere Dinge, und bei einem
+        // Modul gar keine. Feste Spalten waeren je nach Plattform zur Haelfte leer und
+        // trotzdem nie vollstaendig. Muster wie das Feld „modelle“ beim Geraet.
+        // Preis dieser Entscheidung: nicht filterbar – bewusst in Kauf genommen.
+        'systemanforderungen' => [
+            'inputType' => 'rowWizard',
+            'search' => true,
+            'fields' => [
+                'anforderung' => ['label' => &$GLOBALS['TL_LANG']['tl_retro_spiel']['sysanf_anforderung'], 'inputType' => 'text'],
+                'wert' => ['label' => &$GLOBALS['TL_LANG']['tl_retro_spiel']['sysanf_wert'], 'inputType' => 'text'],
+            ],
+            'eval' => ['tl_class' => 'clr'],
+            'sql' => ['type' => 'text', 'length' => AbstractMySQLPlatform::LENGTH_LIMIT_TEXT, 'notnull' => false],
         ],
         'screenshots' => [
             'inputType' => 'fileTree',

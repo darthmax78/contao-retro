@@ -6,6 +6,7 @@ namespace Darthmax\RetroBundle\Spiele;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 
 /**
  * Lädt Spiele für die Spielegalerie (rg-25): veröffentlicht, „In der Galerie zeigen“,
@@ -19,11 +20,12 @@ final class SpieleLader
     }
 
     /**
-     * @param list<int> $geraetIds
+     * @param list<int>    $geraetIds
+     * @param list<string> $bedeutung Schlüssel aus Bedeutung::LISTE, leer = keine Einschränkung
      *
      * @return list<array<string, mixed>> Spiele mit entwickler_name, publisher_name
      */
-    public function galerie(array $geraetIds, int $max, bool $auchUnveroeffentlicht = false): array
+    public function galerie(array $geraetIds, int $max, bool $auchUnveroeffentlicht = false, array $bedeutung = []): array
     {
         if (!$geraetIds) {
             return [];
@@ -31,16 +33,38 @@ final class SpieleLader
 
         $geraetIds = $this->mitBasis($geraetIds);
 
+        // Bedeutung (rg-50) steht als serialisiertes Array in der Spalte. Ein LIKE auf den
+        // Schlüssel reicht hier: Die Schlüssel sind feste Wörter aus Bedeutung::LISTE und
+        // keiner davon ist Teil eines anderen. Gefiltert wird ODER – eine Galerie
+        // „Klassiker und Meilensteine“ soll beide zeigen, nicht nur die Schnittmenge.
+        $wo = '';
+        $werte = [$geraetIds];
+        $typen = [ArrayParameterType::INTEGER];
+
+        $bedeutung = array_values(array_intersect(array_keys(Bedeutung::LISTE), array_map('strval', $bedeutung)));
+
+        if ($bedeutung) {
+            $teile = [];
+
+            foreach ($bedeutung as $schluessel) {
+                $teile[] = 's.bedeutung LIKE ?';
+                $werte[] = '%"'.$schluessel.'"%';
+                $typen[] = ParameterType::STRING;
+            }
+
+            $wo = ' AND ('.implode(' OR ', $teile).')';
+        }
+
         return $this->db->fetchAllAssociative(
             'SELECT s.*, e.name AS entwickler_name, p.name AS publisher_name
              FROM tl_retro_spiel s
              LEFT JOIN tl_retro_firma e ON e.id = s.entwickler
              LEFT JOIN tl_retro_firma p ON p.id = s.publisher
-             WHERE s.galerie = 1 AND s.geraet IN (?)'.($auchUnveroeffentlicht ? '' : ' AND s.published = 1').'
+             WHERE s.galerie = 1 AND s.geraet IN (?)'.($auchUnveroeffentlicht ? '' : ' AND s.published = 1').$wo.'
              ORDER BY (s.sortierung = 0), s.sortierung, s.name
              LIMIT '.max(1, min(48, $max)),
-            [$geraetIds],
-            [ArrayParameterType::INTEGER],
+            $werte,
+            $typen,
         );
     }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Darthmax\RetroBundle\Spiele;
 
 use Darthmax\RetroBundle\EventListener\DataContainer\SpielListener;
+use Darthmax\RetroBundle\Spiele\Bedeutung;
 use Doctrine\DBAL\Connection;
 
 /**
@@ -134,7 +135,7 @@ final class SpieleImport
     {
         $d = [];
 
-        foreach (['region' => 32, 'spieler' => 64, 'modellnummer' => 64, 'quelle_text' => 255, 'programmierer' => 255, 'grafiker' => 255, 'musiker' => 255, 'teaser' => 400] as $feld => $laenge) {
+        foreach (['region' => 32, 'spieler' => 64, 'modellnummer' => 64, 'medium_text' => 128, 'quelle_text' => 255, 'programmierer' => 255, 'grafiker' => 255, 'musiker' => 255, 'teaser' => 400] as $feld => $laenge) {
             if ('' !== ($w[$feld] ?? '')) {
                 $d[$feld] = mb_substr($w[$feld], 0, $laenge);
             }
@@ -176,6 +177,33 @@ final class SpieleImport
                 $hinweise[] = sprintf('Status „%s“ unbekannt (offiziell, prototyp, homebrew) – nicht übernommen.', $w['status']);
             } else {
                 $d['status'] = $status;
+            }
+        }
+
+        // Bedeutung (rg-50): mehrere Werte je Zelle, durch Komma oder Schrägstrich getrennt.
+        // Unbekannte Begriffe werden gemeldet statt still verschluckt – bei einer
+        // redaktionellen Einstufung ist ein Tippfehler sonst nicht zu bemerken.
+        if ('' !== ($w['bedeutung'] ?? '')) {
+            $gewaehlt = [];
+
+            foreach (preg_split('#[,/;]#', $w['bedeutung']) ?: [] as $teil) {
+                $teil = trim($teil);
+
+                if ('' === $teil) {
+                    continue;
+                }
+
+                $schluessel = Bedeutung::erkennen($teil);
+
+                if (null === $schluessel) {
+                    $hinweise[] = sprintf('Bedeutung „%s“ unbekannt (klassiker, meilenstein, diamant) – nicht übernommen.', $teil);
+                } elseif (!\in_array($schluessel, $gewaehlt, true)) {
+                    $gewaehlt[] = $schluessel;
+                }
+            }
+
+            if ($gewaehlt) {
+                $d['bedeutung'] = serialize($gewaehlt);
             }
         }
 

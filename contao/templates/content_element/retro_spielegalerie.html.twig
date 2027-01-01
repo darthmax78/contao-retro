@@ -1,6 +1,7 @@
 {#
   Spielegalerie (rg-25): p.sg-titel (Terminal-Prompt) + ul.sg-raster > li.sg-spiel
-    > a.sg-bild (Lightbox-Gruppe je Spiel, weitere Screenshots als versteckte Links) + p.sg-name + p.sg-meta (Jahr · Genre)
+    > a.sg-bild (Lightbox-Gruppe je Spiel, weitere Screenshots als versteckte Links) + p.sg-name
+    + p.sg-badges (Kuratierung, rg-50) + p.sg-meta (Jahr · Genre)
     + dl.sg-details (Hersteller/Entwicklung/Publisher, Programm, Grafik, Musik – beschriftet)
   Ohne Screenshot: span.sg-leer. CSS: public/css/spiele.css
 #}
@@ -38,6 +39,11 @@
             <span class="sg-bild sg-leer" aria-hidden="true">Kein Bild</span>
           {% endif %}
           <p class="sg-name">{{ spiel.name }}</p>
+          {% if spiel.badges %}
+            <p class="sg-badges">
+              {% for b in spiel.badges %}<span class="rg-badge rg-badge--{{ b.schluessel }}" title="{{ b.titel }}"><span class="rg-badge-kuerzel" aria-hidden="true">{{ b.kuerzel }}</span><span class="rg-badge-text">{{ b.text }}</span></span>{% endfor %}
+            </p>
+          {% endif %}
           {% if spiel.meta %}<p class="sg-meta">{{ spiel.meta }}</p>{% endif %}
           {% if spiel.details %}
             <dl class="sg-details">

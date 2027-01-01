@@ -23,7 +23,7 @@ use Contao\PageRegular;
 class RetroCssListener
 {
     /** Reihenfolge = Reihenfolge der Regeln in der früheren custom.css */
-    private const MODULE = ['retro-table', 'steckbrief', 'last-edited', 'stub', 'banner-lcd', 'anecdote', 'abschnitte', 'zitat', 'kacheln', 'bild', 'quellen', 'spiele', 'statistik', 'spieleliste', 'timeline', 'aufgaben', 'kurzfassung', 'personen'];
+    private const MODULE = ['retro-table', 'steckbrief', 'last-edited', 'stub', 'banner-lcd', 'anecdote', 'abschnitte', 'zitat', 'kacheln', 'bild', 'quellen', 'spiele', 'statistik', 'spieleliste', 'timeline', 'aufgaben', 'kurzfassung', 'personen', 'badges'];
 
     public function __invoke(PageModel $page, LayoutModel $layout, PageRegular $pageRegular): void
     {
